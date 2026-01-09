@@ -1,0 +1,46 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = '' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dcfcz3rvj/image/upload/v1767775100/d9f46042-b6a5-4674-8e45-f527674b7d21_lo42rl.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+  <title>{title} - Wake Bikes</title>
+  {description && <meta name="description" content={description} />}
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZX6Q25YQM8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-ZX6Q25YQM8');
+  </script>
+</head>
+<body>
+  <Header />
+  
+  <main>
+    <div class="container">
+      <slot />
+    </div>
+  </main>
+  
+  <Footer />
+  <WhatsAppFloat />
+</body>
+</html>

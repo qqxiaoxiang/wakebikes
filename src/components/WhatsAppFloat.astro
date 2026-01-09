@@ -1,0 +1,70 @@
+---
+// WhatsApp Float Component
+const phoneNumber = '8618477468950';
+const whatsappLink = `https://wa.me/${phoneNumber}`;
+---
+
+<a 
+	class="whatsapp-float" 
+	href={whatsappLink} 
+	target="_blank" 
+	rel="noopener noreferrer"
+	aria-label="Chat on WhatsApp"
+>
+	<span class="whatsapp-text">WhatsApp</span>
+</a>
+
+<style scoped>
+	.whatsapp-float {
+		position: fixed;
+		bottom: 2rem;
+		right: 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1rem 2rem;
+		border-radius: 50px;
+		background-color: #25D366;
+		color: white;
+		box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+		z-index: 1000;
+		transition: all 0.3s ease;
+		cursor: pointer;
+		text-decoration: none;
+		font-weight: 700;
+		font-size: 1.1rem;
+		line-height: 1;
+		border: none;
+	}
+
+	.whatsapp-float:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 6px 16px rgba(37, 211, 102, 0.6);
+		background-color: #12B755;
+	}
+
+	.whatsapp-text {
+		display: inline-block;
+		vertical-align: middle;
+	}
+
+	/* Responsive styles */
+	@media (max-width: 768px) {
+		.whatsapp-float {
+			bottom: 1.5rem;
+			right: 1.5rem;
+			padding: 0.9rem 1.8rem;
+			font-size: 1rem;
+		}
+	}
+
+	@media (max-width: 576px) {
+		.whatsapp-float {
+			bottom: 1rem;
+			right: 1rem;
+			padding: 0.8rem 1.6rem;
+			font-size: 0.9rem;
+			border-radius: 40px;
+		}
+	}
+</style>

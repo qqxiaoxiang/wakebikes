@@ -1,0 +1,574 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<MainLayout title="Home" description="WakeBikes - Premium custom bike components and manufacturing solutions">
+	<!-- Hero Section -->
+	<section class="hero">
+		<img 
+			src="https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/H1b4acbe2050f4677946360bdde5c9c6dP.jpg?hasNWGrade=1" 
+			alt="WakeBikes Banner" 
+			class="hero-image"
+		>
+	</section>
+
+	<!-- Our Services Section -->
+	<section class="services-section">
+		<div class="container">
+			<h2>Our Manufacturing Services</h2>
+			<p class="section-intro">As a professional bicycle components manufacturer, we specialize in custom bike parts design, prototyping, and large-scale production.</p>
+		</div>
+		<div class="wide-image-container">
+			<img 
+				src="https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1" 
+				alt="Custom Bike Components Manufacturing" 
+				class="wide-image"
+			>
+		</div>
+		<div class="container">
+			<div class="services-content">
+				<p>With advanced facilities and a skilled team, we deliver high-quality products that meet the strictest industry standards. Our services include CNC machining, precision casting, forging, and assembly.</p>
+				<p>We work closely with clients from concept to delivery, ensuring every component meets their exact specifications. Whether you need a single prototype or mass production, we have the capabilities to support your project.</p>
+				<a href="/about" class="btn btn-primary">Learn More</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Products Section -->
+	<section class="products-section">
+		<div class="container">
+			<h2>Our Bike Components</h2>
+			<p class="section-intro">Professional manufacturing of high-quality bicycle parts for global markets</p>
+			<div class="product-categories">
+				<div class="category-item">
+					<a href="/products/mountain">
+						<h3>Frame Components</h3>
+						<p>Premium bicycle frames and frame components for all types of bikes</p>
+					</a>
+				</div>
+				<div class="category-item">
+					<a href="/products/road">
+						<h3>Drivetrain Parts</h3>
+						<p>High-performance gears, chains, and drivetrain components</p>
+					</a>
+				</div>
+				<div class="category-item">
+					<a href="/products/city">
+						<h3>Braking Systems</h3>
+						<p>Reliable brakes and braking components for safety and performance</p>
+					</a>
+				</div>
+				<div class="category-item">
+					<a href="/products/electric">
+						<h3>Custom Components</h3>
+						<p>Custom-designed bike parts tailored to your specifications</p>
+					</a>
+				</div>
+				<div class="category-item">
+					<a href="/products/wheels">
+						<h3>Wheel Components</h3>
+						<p>High-quality rims, hubs, and spokes for optimal performance</p>
+					</a>
+				</div>
+				<div class="category-item">
+					<a href="/products/handlebars">
+						<h3>Handlebars & Stems</h3>
+						<p>Ergonomic handlebars and precision stems for comfort and control</p>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Product Range Section -->
+	<section class="product-range-section">
+		<div class="wide-image-container">
+			<img 
+				src="https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/H02f36207a0e348b49231191e607d1211f.jpg" 
+				alt="Our Bike Components Range" 
+				class="wide-image"
+			>
+		</div>
+	</section>
+
+	<!-- Showroom Section -->
+	<section class="showroom-section">
+		<div class="container">
+			<h2>Our Showroom & Global Partners</h2>
+			<p class="section-intro">Visit our modern showroom to see our latest bike components and manufacturing capabilities.</p>
+		</div>
+		<div class="wide-image-container">
+			<img 
+				src="https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/Hb6ae004be81847b4b28cacab5fb2cc18S.jpg" 
+				alt="Our Showroom and Customers" 
+				class="wide-image"
+			>
+		</div>
+		<div class="container">
+			<div class="showroom-content">
+				<p>We've built strong partnerships with clients from around the world, including bike brands, distributors, and professional teams. Our commitment to quality and customer service has earned us a reputation as a trusted manufacturer in the industry.</p>
+				<p>We welcome clients to our factory to witness our production process firsthand and discuss custom projects. Contact us to schedule a visit or learn more about our manufacturing capabilities.</p>
+				<a href="/contact" class="btn btn-primary">Contact Our Factory</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Certifications Section -->
+	<section class="certifications-section">
+		<div class="container">
+			<h2>Our Certifications & Patents</h2>
+			<p class="section-intro">We're committed to maintaining the highest standards of quality and safety in all our products.</p>
+		</div>
+		<div class="wide-image-container">
+			<img 
+				src="https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/Hcd0f01eb16834c228c1e11fbcc55431dn.jpg" 
+				alt="Our Certifications and Patents" 
+				class="wide-image"
+			>
+		</div>
+		<div class="container">
+			<p>Our products are manufactured using advanced techniques and materials, and we hold numerous patents and certifications that demonstrate our commitment to excellence. We adhere to international standards to ensure the highest quality for our customers.</p>
+		</div>
+	</section>
+
+	<!-- Contact Form Section -->
+	<section class="contact-form-section">
+		<div class="container">
+			<h2>Send Us an Inquiry</h2>
+			<p class="section-intro">Ready to discuss your bicycle component needs? Fill out the form below and our team will get back to you within 24 hours.</p>
+			<div class="max-w-3xl mx-auto">
+				<ContactForm />
+			</div>
+		</div>
+	</section>
+
+	<!-- Call to Action Section -->
+	<section class="cta-section">
+		<div class="container">
+			<h2>Ready to Get Started?</h2>
+			<p>Whether you need custom bike components, complete bicycles, or manufacturing services, WakeBikes has the expertise and capabilities to meet your needs. Contact us today to discuss your project.</p>
+			<div class="cta-buttons">
+				<a href="/products" class="btn btn-primary">View Products</a>
+				<a href="/contact" class="btn btn-secondary">Contact Us</a>
+			</div>
+		</div>
+	</section>
+
+	<style>
+		/* Global Reset */
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		/* Global styles */
+		:root {
+			--primary-color: #007bff;
+			--secondary-color: #6c757d;
+			--dark-color: #343a40;
+			--light-color: #f8f9fa;
+			--white: #ffffff;
+			--black: #000000;
+			--success-color: #28a745;
+			--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+			--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+			--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+			--transition: all 0.3s ease;
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			line-height: 1.6;
+			color: var(--dark-color);
+			background-color: var(--white);
+		}
+
+		.container {
+			max-width: 1360px;
+			margin: 0 auto;
+			padding: 0 1rem;
+		}
+
+		/* Hero Section */
+		.hero {
+			position: relative;
+			overflow: hidden;
+			height: 70vh;
+			min-height: 500px;
+			max-height: 600px;
+		}
+
+		.hero-image {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+		}
+
+		/* Button styles */
+		.btn {
+			display: inline-block;
+			padding: 1rem 2.5rem;
+			border-radius: 50px;
+			text-decoration: none;
+			font-weight: 600;
+			font-size: 1.1rem;
+			transition: var(--transition);
+			cursor: pointer;
+			border: 2px solid transparent;
+			margin: 0.5rem;
+		}
+
+		.btn-primary {
+			background-color: var(--primary-color);
+			color: var(--white);
+			box-shadow: var(--shadow-md);
+		}
+
+		.btn-primary:hover {
+			background-color: #0056b3;
+			transform: translateY(-3px);
+			box-shadow: var(--shadow-lg);
+		}
+
+		.btn-secondary {
+			background-color: transparent;
+			color: var(--white);
+			border-color: var(--white);
+		}
+
+		.btn-secondary:hover {
+			background-color: var(--white);
+			color: var(--primary-color);
+			transform: translateY(-3px);
+			box-shadow: var(--shadow-lg);
+		}
+
+		.hero-buttons {
+			display: flex;
+			gap: 1rem;
+			justify-content: center;
+			flex-wrap: wrap;
+			margin-top: 2rem;
+		}
+
+		/* Section styles */
+		section {
+			padding: 6rem 0;
+			position: relative;
+		}
+
+		section:nth-child(even) {
+			background-color: var(--light-color);
+		}
+
+		section h2 {
+			font-size: 3rem;
+			margin-bottom: 1.5rem;
+			text-align: center;
+			color: var(--dark-color);
+			font-weight: 700;
+			line-height: 1.2;
+		}
+
+		section h3 {
+			font-size: 1.5rem;
+			margin-bottom: 1rem;
+			color: var(--primary-color);
+			font-weight: 600;
+		}
+
+		section p {
+			font-size: 1.1rem;
+			line-height: 1.8;
+			margin-bottom: 2rem;
+			color: var(--secondary-color);
+		}
+
+		.section-intro {
+			text-align: center;
+			max-width: 800px;
+			margin: 0 auto 3rem;
+			font-size: 1.2rem;
+			font-weight: 400;
+		}
+
+		/* Wide Image Container */
+		.wide-image-container {
+			width: 100%;
+			overflow: hidden;
+			margin: 2rem 0;
+		}
+
+		.wide-image {
+			width: 100%;
+			height: auto;
+			max-height: 600px;
+			object-fit: cover;
+			object-position: center;
+		}
+
+		/* Services Section */
+		.services-section {
+			padding: 6rem 0;
+		}
+
+		.services-content {
+			max-width: 800px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		/* Products Section */
+		.products-section {
+			padding: 6rem 0;
+		}
+
+		.product-categories {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 2rem;
+			max-width: 1400px;
+			margin: 0 auto;
+			padding: 0 1rem;
+		}
+
+		.category-item {
+			background-color: var(--white);
+			padding: 2rem;
+			border-radius: 12px;
+			box-shadow: var(--shadow-md);
+			transition: var(--transition);
+			text-align: center;
+			border: 1px solid rgba(0, 0, 0, 0.1);
+		}
+
+		.category-item:hover {
+			transform: translateY(-5px);
+			box-shadow: var(--shadow-lg);
+		}
+
+		.category-item a {
+			text-decoration: none;
+			color: var(--dark-color);
+			display: block;
+		}
+
+		.category-item h3 {
+			font-size: 1.3rem;
+			margin-bottom: 0.8rem;
+			color: var(--primary-color);
+			font-weight: 600;
+		}
+
+		.category-item p {
+			font-size: 0.95rem;
+			margin-bottom: 0;
+		}
+
+		/* Product Range Section */
+		.product-range-section {
+			padding: 0;
+			margin: 0;
+		}
+
+		/* Showroom Section */
+		.showroom-section {
+			padding: 6rem 0;
+		}
+
+		.showroom-content {
+			max-width: 800px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		/* Certifications Section */
+	.certifications-section {
+		padding: 6rem 0;
+		text-align: center;
+	}
+
+	.certifications-section p {
+		max-width: 800px;
+		margin: 0 auto 2rem;
+	}
+
+	/* Contact Form Section */
+	.contact-form-section {
+		padding: 6rem 0;
+		background-color: var(--white);
+	}
+
+	.contact-form-section h2 {
+		color: var(--dark-color);
+		margin-bottom: 1.5rem;
+	}
+
+	.contact-form-section .section-intro {
+		color: var(--secondary-color);
+		margin-bottom: 3rem;
+	}
+
+	.contact-form-section .max-w-3xl {
+		width: 100%;
+		max-width: 720px;
+	}
+
+		/* CTA Section */
+		.cta-section {
+			background: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
+			color: var(--white);
+			text-align: center;
+			padding: 8rem 0;
+		}
+
+		.cta-section h2 {
+			color: var(--white);
+			margin-bottom: 1.5rem;
+		}
+
+		.cta-section p {
+			color: rgba(255, 255, 255, 0.9);
+			max-width: 800px;
+			margin: 0 auto 3rem;
+			font-size: 1.2rem;
+		}
+
+		.cta-buttons {
+			display: flex;
+			gap: 1rem;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.cta-section .btn-primary {
+			background-color: var(--white);
+			color: var(--primary-color);
+		}
+
+		.cta-section .btn-primary:hover {
+			background-color: var(--light-color);
+			transform: translateY(-3px);
+		}
+
+		.cta-section .btn-secondary {
+			background-color: transparent;
+			color: var(--white);
+			border-color: var(--white);
+		}
+
+		.cta-section .btn-secondary:hover {
+			background-color: var(--white);
+			color: var(--primary-color);
+			transform: translateY(-3px);
+		}
+
+		/* Responsive styles */
+		@media (max-width: 1200px) {
+			section h2 {
+				font-size: 2.5rem;
+			}
+
+			.hero h1 {
+				font-size: 3rem;
+			}
+
+			.hero h2 {
+				font-size: 1.6rem;
+			}
+		}
+
+		@media (max-width: 1200px) {
+			section h2 {
+				font-size: 2.5rem;
+			}
+		}
+
+		@media (max-width: 992px) {
+			.hero {
+				height: 60vh;
+				min-height: 450px;
+			}
+
+			.product-categories {
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1.5rem;
+			}
+		}
+
+		@media (max-width: 768px) {
+			section {
+				padding: 4rem 0;
+			}
+
+			.hero {
+				height: 50vh;
+				min-height: 400px;
+			}
+
+			section h2 {
+				font-size: 2rem;
+			}
+
+			.product-categories {
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1.5rem;
+			}
+
+			.category-item {
+				padding: 1.5rem;
+			}
+
+			.category-item h3 {
+				font-size: 1.3rem;
+			}
+
+			.cta-section {
+				padding: 6rem 0;
+			}
+		}
+
+		@media (max-width: 576px) {
+			.hero {
+				height: 45vh;
+				min-height: 350px;
+			}
+
+			section h2 {
+				font-size: 1.8rem;
+			}
+
+			.btn {
+				padding: 0.7rem 1.5rem;
+				font-size: 0.9rem;
+			}
+
+			.container {
+				width: 100%;
+				padding: 0 1rem;
+			}
+
+			.product-categories {
+				grid-template-columns: 1fr;
+				gap: 1.2rem;
+			}
+
+			.category-item {
+				padding: 1.2rem;
+			}
+
+			.category-item h3 {
+				font-size: 1.1rem;
+			}
+
+			.category-item p {
+				font-size: 0.95rem;
+			}
+		}
+
+
+	</style>
+</MainLayout>

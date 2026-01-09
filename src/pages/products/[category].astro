@@ -1,0 +1,1028 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+
+// Map category slugs to human-readable names for SEO
+const categoryNames = {
+  'frame-fork': 'Bicycle Frame & Fork',
+  'handlebar': 'Bicycle Handlebar',
+  'stem': 'Bicycle Stem',
+  'seatpost': 'Bicycle Seatpost',
+  'brake-lever': 'Bicycle Brake & Brake Lever',
+  'freewheel-chain': 'Bicycle Freewheel & Chain',
+  'chainwheel-crank': 'Bicycle Chainwheel & Crank',
+  'transmission': 'Bicycle Transmission',
+  'headsets-bb': 'Bicycle Headsets & B.B',
+  'seatpost-clamp': 'Bicycle Seatpost Clamp'
+};
+
+// Product data for all products
+const productData = {
+  'wake-pneumatic-front-bicycle-fork': {
+    title: 'WAKE Pneumatic Front Bicycle Fork 120mm - High-Performance Mountain Bike Air Suspension',
+    description: 'Professional WAKE pneumatic front fork with 120mm travel, made from lightweight magnesium alloy for superior performance on mountain trails and rough terrain.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    price: '$277.98'
+  },
+  'mtb-front-fork-26-27-5-29': {
+    title: 'MTB Front Fork - 26/27.5/29 inch Wheel Compatibility for Mountain Bikes',
+    description: 'High-performance MTB front fork compatible with 26", 27.5", and 29" wheels, designed for mountain biking enthusiasts seeking reliable suspension and durability.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H42cbbdff71ca44e7a7bc13b8f05f15ed2.png',
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png'
+    ],
+    price: '$199.99'
+  },
+  'wake-carbon-fiber-disc-brake-front-fork': {
+    title: 'WAKE Carbon Fiber Disc Brake Front Fork - High-Performance Road Bike Fork for 700c Wheels',
+    description: 'Premium carbon fiber front fork for road bikes, compatible with disc brakes, designed for lightweight performance and reliable stopping power on the road.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    price: '$349.99'
+  },
+  'wake-120mm-travel-rebound-adjust-tapered-fork': {
+    title: 'WAKE 120mm Travel Rebound Adjust Tapered Tube Bicycle Fork - Air Suspension for Mountain Bikes',
+    description: 'High-performance MTB front fork with 120mm travel, rebound adjustment, and tapered steerer tube, designed for mountain biking enthusiasts seeking precise control and smooth suspension.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H42cbbdff71ca44e7a7bc13b8f05f15ed2.png',
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png'
+    ],
+    price: '$329.99'
+  },
+  'mtb-front-fork-26-27-5-29-aluminum': {
+    title: 'MTB Front Fork - 26/27.5/29 inch Aluminum Alloy Pneumatic Shock Absorber Fork',
+    description: 'High-performance MTB front fork with aluminum alloy construction and pneumatic shock absorption, designed for mountain biking enthusiasts seeking reliable suspension and durability.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    price: '$179.99'
+  },
+  // Handlebar products
+  'wake-swallow-handle-aluminum-alloy-mountain': {
+    title: 'WAKE Swallow Handle Aluminum Alloy Mountain Bike Handlebar - Lightweight and Durable',
+    description: 'High-quality aluminum alloy mountain bike handlebar with swallow shape design, providing excellent control and comfort for mountain biking enthusiasts.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg'
+    ],
+    price: '$89.99'
+  },
+  'wake-31-8-780mm-long-handle': {
+    title: 'WAKE 31.8mm 780mm Long Handlebar - Wide MTB Handlebar for Enhanced Control',
+    description: 'Extra-wide 780mm mountain bike handlebar with 31.8mm clamp diameter, providing enhanced control and stability on rough mountain trails.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg'
+    ],
+    price: '$79.99'
+  },
+  'bicycle-aluminum-alloy-swallow-shaped-handlebar': {
+    title: 'Bicycle Aluminum Alloy Swallow-Shaped Handlebar - Comfortable and Stylish',
+    description: 'Premium aluminum alloy swallow-shaped handlebar for mountain bikes, providing excellent comfort and stylish appearance for riders.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg'
+    ],
+    price: '$69.99'
+  },
+  'bicycle-swallow-shaped-handlebar-31-8': {
+    title: 'Bicycle Swallow-shaped Handlebar 31.8mm - Performance MTB Handlebar',
+    description: 'High-performance swallow-shaped handlebar with 31.8mm clamp diameter, designed for mountain biking enthusiasts seeking excellent control and comfort.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg'
+    ],
+    price: '$74.99'
+  },
+  'wake-quick-release-clip-on-bike': {
+    title: 'WAKE Quick Release Clip-On Bike Handlebar Extender - Versatile Handlebar Accessory',
+    description: 'Practical quick-release clip-on bike handlebar extender, allowing riders to add additional hand positions for enhanced comfort during long rides.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg'
+    ],
+    price: '$39.99'
+  },
+  'wake-aluminum-alloy-road-bike-31': {
+    title: 'WAKE Aluminum Alloy Road Bike Handlebar 31.8mm - Aerodynamic and Lightweight',
+    description: 'High-performance aluminum alloy road bike handlebar with 31.8mm clamp diameter, designed for aerodynamic performance and lightweight construction.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg'
+    ],
+    price: '$99.99'
+  },
+  // New products added
+  'mountain-bike-stem-lightweight-bicycle-stem': {
+    title: 'Mountain Bike Stem - Lightweight CNC Machined Bicycle Stem',
+    description: 'Premium lightweight CNC machined mountain bike stem, providing excellent stiffness and durability for mountain biking enthusiasts.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close'
+    ],
+    price: '$49.99'
+  },
+  'wake-mountain-handlebar-cnc-alloy-lightweight': {
+    title: 'WAKE Mountain Handlebar - CNC Alloy Lightweight Handlebar for MTB',
+    description: 'Premium CNC alloy lightweight mountain bike handlebar, designed for optimal control and comfort on rough terrain.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    price: '$79.99'
+  },
+  'alloy-riser-for-31-8mm-handlebar': {
+    title: 'Alloy Riser - 31.8mm Handlebar Riser for Mountain Bikes',
+    description: 'Premium alloy riser for 31.8mm handlebars, providing improved control and comfort for mountain biking enthusiasts.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    price: '$69.99'
+  },
+  'aluminum-alloy-31-8-28-6': {
+    title: 'Aluminum Alloy Stem - 31.8mm x 28.6mm CNC Machined Stem for MTB',
+    description: 'Premium aluminum alloy stem with 31.8mm clamp diameter and 28.6mm steerer tube, CNC machined for precise performance.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close'
+    ],
+    price: '$44.99'
+  },
+  'mtb-mountain-bike-stem-25-4mm': {
+    title: 'MTB Mountain Bike Stem - 25.4mm Clamp Diameter for Traditional Handlebars',
+    description: 'Premium mountain bike stem with 25.4mm clamp diameter, designed for traditional mountain bike handlebars.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close'
+    ],
+    price: '$39.99'
+  },
+  'mountain-bike-35-degree-aluminum-alloy': {
+    title: 'Mountain Bike Stem - 35 Degree Aluminum Alloy Stem for MTB',
+    description: 'Premium 35-degree aluminum alloy mountain bike stem, providing aggressive riding position and excellent handling.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close'
+    ],
+    price: '$47.99'
+  },
+  // Seatpost products
+  'bicycle-shock-absorber-seatpost-27-2': {
+    title: 'Bicycle Shock Absorber Seatpost 27.2mm - Premium Suspension Seat Post',
+    description: 'High-quality bicycle shock absorber seatpost with 27.2mm diameter, providing excellent comfort and vibration damping for mountain biking and long-distance riding.',
+    category: 'seatpost',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close'
+    ],
+    price: '$89.99'
+  },
+  'bicycle-seatpost-27-2-31-6mm': {
+    title: 'Bicycle Seatpost 27.2mm & 31.6mm - Premium Aluminum Alloy Seat Post',
+    description: 'High-quality bicycle seatpost available in 27.2mm and 31.6mm diameters, providing excellent stiffness and durability for various bike types.',
+    category: 'seatpost',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close'
+    ],
+    price: '$59.99'
+  },
+  'bicycle-seatpost-25-4-27-2': {
+    title: 'Bicycle Seatpost 25.4mm & 27.2mm - Traditional and Modern Bike Compatibility',
+    description: 'High-quality bicycle seatpost available in 25.4mm and 27.2mm diameters, providing excellent compatibility with both traditional and modern bike frames.',
+    category: 'seatpost',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close'
+    ],
+    price: '$49.99'
+  },
+  // Brake-lever products
+  'bicycle-disc-brake-140-160-180-203mm': {
+    title: 'Bicycle Disc Brake 140/160/180/203mm - Premium Rotor Disc Brake System',
+    description: 'High-quality bicycle disc brake with multiple rotor sizes available, providing excellent stopping power and reliability for various bike types.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'mountain-bike-stainless-steel-disc-brake': {
+    title: 'Mountain Bike High-Quality Stainless Steel Disc Brake - Reliable Stopping Power',
+    description: 'Premium stainless steel disc brake for mountain bikes, providing exceptional stopping power and durability for aggressive riding conditions.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'bicycle-disc-brake-front-rear': {
+    title: 'Bicycle Disc Brake Front and Rear - Complete Brake System',
+    description: 'Complete bicycle disc brake system including front and rear brakes, providing excellent stopping power and reliability for various bike applications.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'wake-mtb-hydraulic-disc-brakes': {
+    title: 'WAKE MTB Hydraulic Disc Brakes - Aluminum Alloy Brake System',
+    description: 'Premium WAKE hydraulic disc brakes for mountain bikes, featuring aluminum alloy construction and exceptional stopping power for aggressive riding.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  // Freewheel-chain products
+  'chain-6-7-8-speed-116-links': {
+    title: 'Bicycle Chain 6/7/8 Speed 116 Links - Durable Bike Chain',
+    description: 'High-quality bicycle chain compatible with 6, 7, and 8-speed systems, designed for reliable performance and durability on various bike types.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'mountain-bike-12-speed-flywheel-11-50t': {
+    title: 'Mountain Bike 12 Speed Flywheel 11-50T - Wide Range Cassette',
+    description: 'Premium 12-speed mountain bike flywheel with 11-50T range, designed for optimal gear ratios and smooth shifting performance.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'mountain-bike-9-10-11-speed-freewheel': {
+    title: 'Mountain Bike 9/10/11 Speed Freewheel - Versatile Cassette',
+    description: 'Versatile mountain bike freewheel compatible with 9, 10, and 11-speed systems, designed for reliable performance across various riding conditions.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'wake-bicycle-chain-12-speed-126-links': {
+    title: 'WAKE Bicycle Chain 12 Speed 126 Links - Premium Bike Chain',
+    description: 'Premium WAKE 12-speed bicycle chain with 126 links, designed for smooth operation and durable performance on modern bike systems.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  // Chainwheel-crank products
+  'wake-104-bcd-round-aluminium-alloy-crankset': {
+    title: 'WAKE 104 BCD Round Aluminium Alloy Crankset - Lightweight Performance',
+    description: 'Premium WAKE 104 BCD round aluminium alloy crankset, designed for lightweight performance and durability on mountain bikes.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'bicycle-crankset-104bcd-32-34-36t': {
+    title: 'Bicycle Crankset 104BCD 32/34/36T - Versatile Chainring Options',
+    description: 'Versatile bicycle crankset with 104BCD and interchangeable 32/34/36T chainrings, designed for various riding conditions.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'wake-bicycle-crankset-170mm-104-bcd': {
+    title: 'WAKE Bicycle Crankset 170mm 104 BCD - Premium Performance',
+    description: 'Premium WAKE bicycle crankset with 170mm length and 104 BCD, designed for optimal performance on mountain bikes.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'wake-bicycle-crankset-104bcd-32-34t': {
+    title: 'WAKE Bicycle Crankset 104BCD 32/34T - Dual Chainring Option',
+    description: 'WAKE bicycle crankset with 104BCD and dual 32/34T chainring options, designed for adaptable performance on various terrains.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  // Transmission products
+  'wake-mountain-bike-transmission-lever-brake': {
+    title: 'WAKE Mountain Bike Transmission Lever & Brake - 3x7/8 Speed',
+    description: 'Premium WAKE mountain bike transmission lever and brake system, designed for smooth shifting and reliable braking performance on 3x7/8 speed systems.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  '24-27-30-speed-mountain-bike-transmission': {
+    title: '24-27-30 Speed Mountain Bike Transmission - Complete System',
+    description: 'Complete mountain bike transmission system compatible with 24, 27, and 30-speed configurations, designed for smooth shifting and reliable performance.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'bicycle-24-27-30-speed-front-derailleur-set': {
+    title: 'Bicycle 24/27/30 Speed Front Derailleur Set - WAKE MTB Shifter',
+    description: 'Premium WAKE MTB front derailleur set compatible with 24, 27, and 30-speed systems, featuring aluminum alloy construction for durable performance.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'bike-rear-derailleur-7-8-9-10-speed': {
+    title: 'Bike Rear Derailleur 7/8/9/10 Speed - Direct Mount',
+    description: 'Premium WAKE rear derailleur compatible with 7, 8, 9, and 10-speed systems, featuring direct mount design for easy installation and reliable performance.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  // Headset-bb products
+  'wake-hanging-core-expansion-front-fork': {
+    title: 'WAKE Hanging Core Expansion Front Fork - Premium Bicycle Headset',
+    description: 'High-quality WAKE hanging core expansion front fork headset, designed for reliable performance and easy installation on various bike types.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'bicycle-one-piece-68-73mm-bottom-bracket': {
+    title: 'Bicycle One-piece 68-73mm Bottom Bracket - Reliable Performance',
+    description: 'High-quality one-piece bottom bracket compatible with 68-73mm shells, designed for reliable performance on various bike types.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'wake-one-piece-68-73mm-bicycle-bottom-bracket': {
+    title: 'WAKE One-Piece 68-73mm Bicycle Bottom Bracket - Premium Quality',
+    description: 'Premium WAKE one-piece bottom bracket compatible with 68-73mm shells, featuring high-quality construction for optimal performance.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'mountain-bike-heat-treatment-hanging-core': {
+    title: 'Mountain Bike Heat Treatment Hanging Core - Premium Quality',
+    description: 'High-quality heat-treated hanging core for mountain bike front forks, designed for enhanced durability and performance.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  // Seatpost-clamp products
+  'wake-bicycle-aluminum-alloy-seat-clamp': {
+    title: 'WAKE Bicycle Aluminum Alloy Seat Clamp - Lightweight and Durable',
+    description: 'High-quality aluminum alloy seat clamp for bicycles, providing secure seatpost retention with a lightweight design.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'wake-bike-seat-post-clamp-aluminium': {
+    title: 'WAKE Bike Seat Post Clamp Aluminium - Premium Quality',
+    description: 'Premium aluminum bike seat post clamp, designed for secure seatpost retention with a sleek appearance.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'bicycle-seat-tube-clamp-31-8': {
+    title: 'Bicycle Seat Tube Clamp 31.8mm - Secure Seatpost Retention',
+    description: 'Reliable bicycle seat tube clamp with 31.8mm diameter, ensuring secure seatpost retention for various bike types.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close'
+    ],
+    price: ''
+  },
+  'wake-aluminum-alloy-bike-seatpost-clamp': {
+    title: 'WAKE Aluminum Alloy Bike Seatpost Clamp - Factory Direct',
+    description: 'High-quality aluminum alloy bike seatpost clamp from our factory, offering reliable performance and customizable options.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close'
+    ],
+    price: ''
+  }
+};
+
+// Export getStaticPaths to generate static pages for each category
+export function getStaticPaths() {
+  const categories = [
+    'frame-fork',
+    'handlebar',
+    'stem',
+    'seatpost',
+    'brake-lever',
+    'freewheel-chain',
+    'chainwheel-crank',
+    'transmission',
+    'headsets-bb',
+    'seatpost-clamp'
+  ];
+  
+  return categories.map(category => ({
+    params: { category },
+  }));
+}
+
+const { category } = Astro.params;
+const categoryName = categoryNames[category] || category;
+
+// Get all products for this category
+const products = Object.entries(productData)
+  .filter(([slug, product]) => product.category === category)
+  .map(([slug, product]) => ({ slug, ...product }));
+
+// Generate dynamic meta tags for SEO
+const title = `${categoryName} | Wake Bikes`;
+const description = `High-quality ${categoryName.toLowerCase()} from Wake Bikes. Browse our selection of premium bicycle components.`;
+---
+
+<MainLayout title={title} description={description}>
+  <section class="category-page">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; 
+        <a href="/products">Products</a> &gt; 
+        <span>{categoryName}</span>
+      </div>
+      
+      <h1>{categoryName}</h1>
+      
+      <div class="category-description">
+        <p>Discover our premium selection of {categoryName.toLowerCase()}. All our products are crafted with precision and durability in mind, ensuring optimal performance for your bicycle.</p>
+      </div>
+      
+      <!-- Product listing -->
+      <div class="product-grid">
+        <!-- Display all products for this category -->
+        {products.length > 0 ? (
+          products.map(product => (
+            <div class="product-card" key={product.slug}>
+              <div class="product-image">
+                <img 
+                  src={product.images[0]} 
+                  alt={product.title} 
+                  width="300" 
+                  height="200" 
+                />
+              </div>
+              <div class="product-info">
+                <h3>{product.title}</h3>
+                <div class="product-price">{product.price}</div>
+                <p>{product.description}</p>
+                <a href={`/products/${category}/${product.slug}`} class="btn">Learn More</a>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div class="no-products">
+            <p>No products found in this category. Please check back later.</p>
+          </div>
+        )}
+      </div>
+      
+      <!-- Custom Manufacturing Link for freewheel-chain category -->
+      {category === 'freewheel-chain' && (
+        <div class="custom-manufacturing-section">
+          <h2>Custom Bicycle Freewheel & Chain Manufacturing</h2>
+          <p>Need customized freewheel or chain solutions? We offer OEM/ODM manufacturing services tailored to your specific requirements.</p>
+          <a href="/custom-freewheel-chain" class="btn btn-primary">Explore Custom Solutions</a>
+        </div>
+      )}
+      
+      <!-- Custom Manufacturing Link for chainwheel-crank category -->
+      {category === 'chainwheel-crank' && (
+        <div class="custom-manufacturing-section">
+          <h2>Custom Bicycle Chainwheel & Crank Manufacturing</h2>
+          <p>Need customized chainwheel or crank solutions? We offer OEM/ODM manufacturing services tailored to your specific requirements.</p>
+          <a href="/custom-chainwheel-crank" class="btn btn-primary">Explore Custom Solutions</a>
+        </div>
+      )}
+      
+      <!-- Custom Manufacturing Link for transmission category -->
+      {category === 'transmission' && (
+        <div class="custom-manufacturing-section">
+          <h2>Custom Bicycle Transmission Manufacturing</h2>
+          <p>Need customized transmission solutions? We offer OEM/ODM manufacturing services tailored to your specific requirements.</p>
+          <a href="/custom-transmission" class="btn btn-primary">Explore Custom Solutions</a>
+        </div>
+      )}
+      
+      <!-- Custom Manufacturing Link for headset-bb category -->
+      {category === 'headsets-bb' && (
+        <div class="custom-manufacturing-section">
+          <h2>Custom Bicycle Headsets & Bottom Brackets Manufacturing</h2>
+          <p>Need customized headsets and bottom brackets? We offer OEM/ODM manufacturing services tailored to your specific requirements.</p>
+          <a href="/custom-headsets-bb" class="btn btn-primary">Explore Custom Solutions</a>
+        </div>
+      )}
+      
+      <!-- Custom Manufacturing Link for seatpost-clamp category -->
+      {category === 'seatpost-clamp' && (
+        <div class="custom-manufacturing-section">
+          <h2>Custom Bicycle Seatpost Clamp Manufacturing</h2>
+          <p>Need customized seatpost clamps? We offer OEM/ODM manufacturing services tailored to your specific requirements.</p>
+          <a href="/custom-seatpost-clamp" class="btn btn-primary">Explore Custom Solutions</a>
+        </div>
+      )}
+      
+      <!-- Category SEO content -->
+      <div class="seo-content">
+        <h2>Why Choose Our {categoryName}?</h2>
+        <ul>
+          <li>Premium materials for durability and performance</li>
+          <li>Precision engineering for optimal fit and function</li>
+          <li>Rigorous quality control processes</li>
+          <li>Compatible with most major bicycle brands</li>
+          <li>Competitive pricing with excellent value</li>
+        </ul>
+        
+        <h2>Product Specifications</h2>
+        <table class="spec-table">
+          <tr>
+            <th>Material</th>
+            <td>High-strength aluminum alloy</td>
+          </tr>
+          <tr>
+            <th>Finish</th>
+            <td>Anodized for corrosion resistance</td>
+          </tr>
+          <tr>
+            <th>Compatibility</th>
+            <td>Standard bicycle sizing</td>
+          </tr>
+          <tr>
+            <th>Weight</th>
+            <td>Lightweight design</td>
+          </tr>
+          <tr>
+            <th>Warranty</th>
+            <td>12 months</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+  
+  <style>
+    .category-page {
+      padding: 2rem 0;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    .breadcrumbs {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .breadcrumbs a {
+      color: #2a5298;
+      text-decoration: none;
+    }
+    
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+    
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+    }
+    
+    .category-description {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 800px;
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .product-image {
+      background: #f8f9fa;
+      padding: 1rem;
+      text-align: center;
+    }
+    
+    .product-image img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    
+    .product-info {
+      padding: 1.5rem;
+    }
+    
+    .product-info h3 {
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #e74c3c;
+      margin-bottom: 1rem;
+    }
+    
+    .product-info p {
+      color: #666;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .seo-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+    
+    .seo-content h2 {
+      color: #2c3e50;
+      margin: 2rem 0 1rem;
+      font-size: 1.5rem;
+    }
+    
+    .seo-content h2:first-child {
+      margin-top: 0;
+    }
+    
+    .seo-content ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #555;
+    }
+    
+    .seo-content li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+    }
+    
+    .spec-table th,
+    .spec-table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .spec-table th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      color: #2c3e50;
+      width: 30%;
+    }
+    
+    .spec-table td {
+      color: #555;
+    }
+    
+    /* Custom Manufacturing Section */
+    .custom-manufacturing-section {
+      background: #f8f9fa;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .custom-manufacturing-section h2 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+    
+    .custom-manufacturing-section p {
+      color: #666;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .btn-primary {
+      font-size: 1.1rem;
+      padding: 1rem 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .spec-table th,
+      .spec-table td {
+        padding: 0.5rem;
+      }
+      
+      .custom-manufacturing-section {
+        padding: 1.5rem;
+      }
+      
+      .custom-manufacturing-section h2 {
+        font-size: 1.5rem;
+      }
+      
+      .custom-manufacturing-section p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</MainLayout>

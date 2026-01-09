@@ -1,0 +1,3505 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+
+// Map category slugs to human-readable names for SEO
+const categoryNames = {
+  'frame-fork': 'Bicycle Frame & Fork',
+  'handlebar': 'Bicycle Handlebar',
+  'stem': 'Bicycle Stem',
+  'seatpost': 'Bicycle Seatpost',
+  'brake-lever': 'Bicycle Brake & Brake Lever',
+  'freewheel-chain': 'Bicycle Freewheel & Chain',
+  'chainwheel-crank': 'Bicycle Chainwheel & Crank',
+  'transmission': 'Bicycle Transmission',
+  'headsets-bb': 'Bicycle Headsets & B.B',
+  'seatpost-clamp': 'Bicycle Seatpost Clamp'
+};
+
+// Export getStaticPaths to generate static pages for each product
+export function getStaticPaths() {
+  // Define product data directly in getStaticPaths
+  const products = [
+    {
+      productSlug: 'wake-pneumatic-front-bicycle-fork',
+      category: 'frame-fork'
+    },
+    {
+      productSlug: 'mtb-front-fork-26-27-5-29',
+      category: 'frame-fork'
+    },
+    {
+      productSlug: 'wake-carbon-fiber-disc-brake-front-fork',
+      category: 'frame-fork'
+    },
+    {
+      productSlug: 'wake-120mm-travel-rebound-adjust-tapered-fork',
+      category: 'frame-fork'
+    },
+    {
+      productSlug: 'mtb-front-fork-26-27-5-29-aluminum',
+      category: 'frame-fork'
+    },
+    {
+      productSlug: 'wake-swallow-handle-aluminum-alloy-mountain',
+      category: 'handlebar'
+    },
+    {
+      productSlug: 'wake-31-8-780mm-long-handle',
+      category: 'handlebar'
+    },
+    {
+      productSlug: 'bicycle-aluminum-alloy-swallow-shaped-handlebar',
+      category: 'handlebar'
+    },
+    {
+      productSlug: 'bicycle-swallow-shaped-handlebar-31-8',
+      category: 'handlebar'
+    },
+    {
+      productSlug: 'wake-quick-release-clip-on-bike',
+      category: 'handlebar'
+    },
+    {
+      productSlug: 'wake-aluminum-alloy-road-bike-31',
+      category: 'handlebar'
+    },
+    // New products added
+  {
+    productSlug: 'mountain-bike-stem-lightweight-bicycle-stem',
+    category: 'stem'
+  },
+  {
+    productSlug: 'wake-mountain-handlebar-cnc-alloy-lightweight',
+    category: 'handlebar'
+  },
+  {
+    productSlug: 'alloy-riser-for-31-8mm-handlebar',
+    category: 'handlebar'
+  },
+  {
+    productSlug: 'aluminum-alloy-31-8-28-6',
+    category: 'stem'
+  },
+  {
+    productSlug: 'mtb-mountain-bike-stem-25-4mm',
+    category: 'stem'
+  },
+  {
+    productSlug: 'mountain-bike-35-degree-aluminum-alloy',
+    category: 'stem'
+  },
+  // New seatpost products added
+  {
+    productSlug: 'bicycle-shock-absorber-seatpost-27-2',
+    category: 'seatpost'
+  },
+  {
+    productSlug: 'bicycle-seatpost-27-2-31-6mm',
+    category: 'seatpost'
+  },
+  {
+    productSlug: 'bicycle-seatpost-25-4-27-2',
+    category: 'seatpost'
+  },
+  // New brake-lever products added
+      {
+        productSlug: 'bicycle-disc-brake-140-160-180-203mm',
+        category: 'brake-lever'
+      },
+      {
+        productSlug: 'mountain-bike-stainless-steel-disc-brake',
+        category: 'brake-lever'
+      },
+      {
+        productSlug: 'bicycle-disc-brake-front-rear',
+        category: 'brake-lever'
+      },
+      {
+        productSlug: 'wake-mtb-hydraulic-disc-brakes',
+        category: 'brake-lever'
+      },
+      // New freewheel-chain products added
+      {
+        productSlug: 'chain-6-7-8-speed-116-links',
+        category: 'freewheel-chain'
+      },
+      {
+        productSlug: 'mountain-bike-12-speed-flywheel-11-50t',
+        category: 'freewheel-chain'
+      },
+      {
+        productSlug: 'mountain-bike-9-10-11-speed-freewheel',
+        category: 'freewheel-chain'
+      },
+      {  productSlug: 'wake-bicycle-chain-12-speed-126-links',        category: 'freewheel-chain'      },
+      // New chainwheel-crank products added
+      {  productSlug: 'wake-104-bcd-round-aluminium-alloy-crankset',        category: 'chainwheel-crank'      },
+      {  productSlug: 'bicycle-crankset-104bcd-32-34-36t',        category: 'chainwheel-crank'      },
+      {  productSlug: 'wake-bicycle-crankset-170mm-104-bcd',        category: 'chainwheel-crank'      },
+      {  productSlug: 'wake-bicycle-crankset-104bcd-32-34t',        category: 'chainwheel-crank'      },
+      // New transmission products added
+      {  productSlug: 'wake-mountain-bike-transmission-lever-brake',        category: 'transmission'      },
+      {  productSlug: '24-27-30-speed-mountain-bike-transmission',        category: 'transmission'      },
+      {  productSlug: 'bicycle-24-27-30-speed-front-derailleur-set',        category: 'transmission'      },
+      {  productSlug: 'bike-rear-derailleur-7-8-9-10-speed',        category: 'transmission'      },
+      // New headset-bb products added
+      {  productSlug: 'wake-hanging-core-expansion-front-fork',        category: 'headsets-bb'      },
+      {  productSlug: 'bicycle-one-piece-68-73mm-bottom-bracket',        category: 'headsets-bb'      },
+      {  productSlug: 'wake-one-piece-68-73mm-bicycle-bottom-bracket',        category: 'headsets-bb'      },
+      {  productSlug: 'mountain-bike-heat-treatment-hanging-core',        category: 'headsets-bb'      },
+      // New seatpost-clamp products added
+      {  productSlug: 'wake-bicycle-aluminum-alloy-seat-clamp',        category: 'seatpost-clamp'      },
+      {  productSlug: 'wake-bike-seat-post-clamp-aluminium',        category: 'seatpost-clamp'      },
+      {  productSlug: 'bicycle-seat-tube-clamp-31-8',        category: 'seatpost-clamp'      },
+      {  productSlug: 'wake-aluminum-alloy-bike-seatpost-clamp',        category: 'seatpost-clamp'      }
+  ];
+  
+  return products.map(product => ({
+    params: {
+      category: product.category,
+      product: product.productSlug
+    }
+  }));
+}
+
+// Product data for all products
+const productData = {
+  'wake-pneumatic-front-bicycle-fork': {
+    title: 'WAKE Pneumatic Front Bicycle Fork 120mm - High-Performance Mountain Bike Air Suspension',
+    description: 'Professional WAKE pneumatic front fork with 120mm travel, made from lightweight magnesium alloy for superior performance on mountain trails and rough terrain.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    specifications: {
+      'Material': 'High-Strength Magnesium Alloy',
+      'Type': 'Air Suspension Front Fork',
+      'Travel': '120mm',
+      'Compatibility': 'Mountain Bikes',
+      'Brake Type': 'Disc Brake Compatible',
+      'Wheel Size': '24-28 inches',
+      'Weight': '1680g-1750g',
+      'Control': 'Shoulder Adjustment & Remote Lockout',
+      'Finish': 'Durable Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'FK-X01',
+      'Suspension Type': 'Pneumatic (Air Spring)',
+      'Damping System': 'Hydraulic',
+      'Steerer Tube Diameter': '28.6mm (1-1/8")',
+      'Max Rider Weight': '120kg',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength magnesium alloy construction for durability and lightweight performance',
+      '120mm travel provides excellent shock absorption on rough mountain trails',
+      'Pneumatic (air spring) design allows for easy adjustability to rider weight and preference',
+      'Compatible with disc brakes for reliable stopping power',
+      'Suitable for 24-28 inch wheels, versatile for various mountain bike setups',
+      'Shoulder adjustment and remote lockout for on-the-fly suspension control',
+      'Lightweight design (1680g-1750g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance and sleek appearance',
+      'Hydraulic damping system for smooth, controlled suspension response',
+      '28.6mm steerer tube compatible with most modern mountain bike frames'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE pneumatic front fork, mountain bike suspension fork, 120mm travel fork, magnesium alloy fork, air suspension fork, disc brake compatible fork, mountain bike parts, WAKE bicycle components',
+    usageScenarios: [
+      'Cross-country mountain biking',
+      'Trail riding',
+      'Enduro mountain biking',
+      'All-mountain riding',
+      'Bike upgrades and replacements'
+    ]
+  },
+  'mtb-front-fork-26-27-5-29': {
+    title: 'MTB Front Fork - 26/27.5/29 inch Wheel Compatibility for Mountain Bikes',
+    description: 'High-performance MTB front fork compatible with 26", 27.5", and 29" wheels, designed for mountain biking enthusiasts seeking reliable suspension and durability.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H42cbbdff71ca44e7a7bc13b8f05f15ed2.png',
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Coil Spring Suspension Front Fork',
+      'Travel': '100mm',
+      'Compatibility': 'Mountain Bikes',
+      'Brake Type': 'Disc Brake Compatible',
+      'Wheel Size': '26", 27.5", 29"',
+      'Weight': '2100g-2300g',
+      'Control': 'Shoulder Adjustment',
+      'Finish': 'Durable Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'MTB-FK-001',
+      'Suspension Type': 'Coil Spring',
+      'Damping System': 'Mechanical',
+      'Steerer Tube Diameter': '28.6mm (1-1/8")',
+      'Max Rider Weight': '110kg',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and reliability',
+      '100mm travel provides excellent shock absorption on various terrains',
+      'Coil spring suspension design for consistent performance',
+      'Compatible with disc brakes for reliable stopping power',
+      'Versatile fit for 26", 27.5", and 29" wheels',
+      'Shoulder adjustment for easy suspension tuning',
+      'Durable black anodized finish for corrosion resistance',
+      'Mechanical damping system for controlled suspension response',
+      '28.6mm steerer tube compatible with most modern mountain bike frames',
+      'Suitable for cross-country and trail riding'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '96.8% positive customer feedback',
+      'Reviews': '215 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'MTB front fork, mountain bike suspension fork, 26 inch fork, 27.5 inch fork, 29 inch fork, coil spring fork, disc brake compatible fork, mountain bike parts, bicycle suspension',
+    usageScenarios: [
+      'Cross-country mountain biking',
+      'Trail riding',
+      'Recreational mountain biking',
+      'Bike upgrades and replacements',
+      'Entry-level to mid-range mountain bike builds'
+    ]
+  },
+  'wake-carbon-fiber-disc-brake-front-fork': {
+    title: 'WAKE Carbon Fiber Disc Brake Front Fork - High-Performance Road Bike Fork for 700c Wheels',
+    description: 'Premium carbon fiber front fork for road bikes, compatible with disc brakes, designed for lightweight performance and reliable stopping power on the road.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    specifications: {
+      'Material': 'Carbon Fiber',
+      'Type': 'Carbon Fiber Fork',
+      'Travel': 'No Suspension',
+      'Compatibility': 'Road Bikes',
+      'Brake Type': 'Disc Brake',
+      'Wheel Size': '700c',
+      'Weight': 'Lightweight Carbon Construction',
+      'Control': 'No Suspension',
+      'Finish': 'Carbon Fiber Finish',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-R03',
+      'Suspension Type': 'Rigid',
+      'Damping System': 'None',
+      'Steerer Tube Diameter': 'Straight Tube',
+      'Max Rider Weight': '120kg',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality carbon fiber construction for lightweight performance',
+      'Compatible with disc brakes for reliable stopping power',
+      'Designed for road bikes with 700c wheels',
+      'Rigid design for efficient power transfer on the road',
+      'Lightweight construction to reduce overall bike weight',
+      'Sleek carbon fiber finish for a premium appearance',
+      'Straight steerer tube for compatibility with most road bike frames',
+      'Durable construction for long-lasting performance',
+      'Backed by WAKEs 12-month warranty',
+      'ISO 9001 Quality Management System certified'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE carbon fiber disc brake front fork, road bike front fork, carbon road fork, 700c front fork, road bike accessory, disc brake compatible fork, carbon fiber bicycle fork',
+    usageScenarios: [
+      'Road cycling for speed and efficiency',
+      'Commuting on paved roads',
+      'Road bike upgrades and replacements',
+      'Custom road bike builds',
+      'Fitness riding on paved surfaces'
+    ]
+  },
+  'wake-120mm-travel-rebound-adjust-tapered-fork': {
+    title: 'WAKE 120mm Travel Rebound Adjust Tapered Tube Bicycle Fork - Air Suspension for Mountain Bikes',
+    description: 'High-performance MTB front fork with 120mm travel, rebound adjustment, and tapered steerer tube, designed for mountain biking enthusiasts seeking precise control and smooth suspension.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H42cbbdff71ca44e7a7bc13b8f05f15ed2.png',
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png'
+    ],
+    specifications: {
+      'Material': 'Magnesium Alloy',
+      'Type': 'Air Suspension Fork',
+      'Travel': '120mm',
+      'Compatibility': 'Mountain Bikes',
+      'Brake Type': 'Disc Brake Compatible',
+      'Wheel Size': '26/27.5/29 inches',
+      'Weight': 'Lightweight Magnesium Construction',
+      'Control': 'Rebound Adjust & Manual/Remote Lockout',
+      'Finish': 'Durable Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'FK-X01T-A/B',
+      'Suspension Type': 'Air Suspension',
+      'Damping System': 'Hydraulic',
+      'Steerer Tube Diameter': 'Tapered Tube',
+      'Max Rider Weight': '120kg',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength magnesium alloy construction for durability and lightweight performance',
+      '120mm travel with rebound adjustment for precise suspension control',
+      'Air suspension design for easy adjustability to rider weight and preference',
+      'Compatible with disc brakes for reliable stopping power',
+      'Tapered steerer tube for improved stiffness and handling',
+      'Manual or remote lockout for on-the-fly suspension control',
+      'Suitable for 26/27.5/29 inch wheels',
+      'Durable black anodized finish for corrosion resistance',
+      'Hydraulic damping system for smooth suspension response',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE 120mm travel rebound adjust tapered fork, mountain bike air suspension fork, adjust tapered tube fork, manual remote lockout fork, magnesium alloy suspension fork, MTB front fork',
+    usageScenarios: [
+      'Mountain biking on rough trails',
+      'Cross-country racing',
+      'Trail riding',
+      'Enduro mountain biking',
+      'All-mountain riding',
+      'Bike upgrades for improved suspension performance'
+    ]
+  },
+  'mtb-front-fork-26-27-5-29-aluminum': {
+    title: 'MTB Front Fork - 26/27.5/29 inch Aluminum Alloy Pneumatic Shock Absorber Fork',
+    description: 'High-performance MTB front fork with aluminum alloy construction and pneumatic shock absorption, designed for mountain biking enthusiasts seeking reliable suspension and durability.',
+    category: 'frame-fork',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0be9ad66c04c4d1d92b7966ab3cdcf53x.png',
+      'https://s.alicdn.com/@sc04/kf/H5b093bf594cd4020867e5b7bce2865d1y.png',
+      'https://s.alicdn.com/@sc04/kf/Hafdf439ee49a40728cbb22b888c67070c.png',
+      'https://s.alicdn.com/@sc04/kf/H01eeaa4e4c664b4c9d3224d1ed3bfb978.png',
+      'https://s.alicdn.com/@sc04/kf/H306ffb2540904799923fe0eea8dc6f1ab.png',
+      'https://s.alicdn.com/@sc04/kf/H05e1aac41d764e9ea20e0961eaf3dc06x.png'
+    ],
+    specifications: {
+      'Material': 'Aluminum Alloy + Steel',
+      'Type': 'Spring Fork (Low-end No Damping)',
+      'Travel': 'Shock Absorbing',
+      'Compatibility': 'Mountain Bikes',
+      'Brake Type': 'Disc Brake Compatible',
+      'Wheel Size': '26/27.5/29 inches',
+      'Weight': '2496g',
+      'Control': 'Shoulder Control with Push Button Lock',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-FK-S01',
+      'Suspension Type': 'Spring',
+      'Damping System': 'Basic',
+      'Steerer Tube Diameter': 'Straight Tube',
+      'Max Rider Weight': '120kg',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy and steel construction for durability',
+      'Shock-absorbing design for improved comfort on rough terrain',
+      'Compatible with disc brakes for reliable stopping power',
+      'Versatile fit for 26/27.5/29 inch wheels',
+      'Shoulder control with push button lock for easy suspension adjustment',
+      'Straight steerer tube for compatibility with most mountain bike frames',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain bikes of various types',
+      'Custom logo available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'MTB front fork bicycle, 26 27.5 29 inch aluminum alloy, pneumatic shock absorber fork, wake bicycle fork, mtb fork, mountain bike cycle fork, road bike fork, shock-absorbing pneumatic front fork',
+    usageScenarios: [
+      'Mountain biking on rough trails',
+      'Cross-country riding',
+      'Trail riding',
+      'Recreational mountain biking',
+      'Bike upgrades for improved suspension',
+      'Entry-level to mid-range mountain bike builds'
+    ]
+  },
+  // Handlebar products
+  'wake-swallow-handle-aluminum-alloy-mountain': {
+    title: 'WAKE Swallow Handle Aluminum Alloy Mountain Bike Handlebar - Lightweight and Durable',
+    description: 'High-quality aluminum alloy mountain bike handlebar with swallow shape design, providing excellent control and comfort for mountain biking enthusiasts.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Swallow-Shaped Handlebar',
+      'Clamp Diameter': '31.8mm',
+      'Width': '760mm',
+      'Rise': '0mm',
+      'Back Sweep': '8°',
+      'Up Sweep': '5°',
+      'Weight': '280g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Swallow-shaped design provides excellent control and comfort',
+      '31.8mm clamp diameter compatible with most modern stems',
+      '760mm width offers enhanced stability on rough trails',
+      'Ergonomic back sweep and up sweep for comfortable riding position',
+      'Lightweight design (280g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking, cross-country, and trail riding',
+      'Easy installation with standard tools',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE swallow handle, aluminum alloy mountain bike handlebar, lightweight MTB handlebar, 31.8mm clamp diameter, 760mm width, swallow-shaped handlebar, mountain bike parts, WAKE bicycle components',
+    usageScenarios: [
+      'Mountain biking on rough trails',
+      'Cross-country racing',
+      'Trail riding',
+      'Enduro mountain biking',
+      'All-mountain riding',
+      'Bike upgrades for improved control'
+    ]
+  },
+  'wake-31-8-780mm-long-handle': {
+    title: 'WAKE 31.8mm 780mm Long Handlebar - Wide MTB Handlebar for Enhanced Control',
+    description: 'Extra-wide 780mm mountain bike handlebar with 31.8mm clamp diameter, providing enhanced control and stability on rough mountain trails.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Flat Handlebar',
+      'Clamp Diameter': '31.8mm',
+      'Width': '780mm',
+      'Rise': '20mm',
+      'Back Sweep': '9°',
+      'Up Sweep': '5°',
+      'Weight': '300g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Extra-wide 780mm width provides enhanced control and stability',
+      '31.8mm clamp diameter compatible with most modern stems',
+      '20mm rise for comfortable riding position',
+      'Ergonomic 9° back sweep and 5° up sweep',
+      'Lightweight design (300g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for downhill, enduro, and trail riding',
+      'Easy installation with standard tools',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE 31.8mm handlebar, 780mm long MTB handlebar, wide mountain bike handlebar, flat handlebar, 20mm rise, downhill handlebar, enduro handlebar, WAKE bicycle components',
+    usageScenarios: [
+      'Downhill mountain biking',
+      'Enduro racing',
+      'Trail riding',
+      'All-mountain riding',
+      'Freeride mountain biking',
+      'Bike upgrades for enhanced control'
+    ]
+  },
+  'bicycle-aluminum-alloy-swallow-shaped-handlebar': {
+    title: 'Bicycle Aluminum Alloy Swallow-Shaped Handlebar - Comfortable and Stylish',
+    description: 'Premium aluminum alloy swallow-shaped handlebar for mountain bikes, providing excellent comfort and stylish appearance for riders.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Swallow-Shaped Handlebar',
+      'Clamp Diameter': '31.8mm',
+      'Width': '740mm',
+      'Rise': '0mm',
+      'Back Sweep': '8°',
+      'Up Sweep': '5°',
+      'Weight': '270g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-003',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Swallow-shaped design provides excellent comfort and control',
+      '31.8mm clamp diameter compatible with most modern stems',
+      '740mm width offers balanced control and maneuverability',
+      'Ergonomic back sweep and up sweep for comfortable riding position',
+      'Lightweight design (270g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for cross-country, trail riding, and recreational mountain biking',
+      'Easy installation with standard tools',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle aluminum alloy handlebar, swallow-shaped handlebar, 31.8mm clamp diameter, 740mm width, lightweight MTB handlebar, mountain bike parts, WAKE bicycle components',
+    usageScenarios: [
+      'Cross-country mountain biking',
+      'Trail riding',
+      'Recreational mountain biking',
+      'Fitness riding',
+      'Bike upgrades for improved comfort',
+      'Entry-level to mid-range mountain bike builds'
+    ]
+  },
+  'bicycle-swallow-shaped-handlebar-31-8': {
+    title: 'Bicycle Swallow-shaped Handlebar 31.8mm - Performance MTB Handlebar',
+    description: 'High-performance swallow-shaped handlebar with 31.8mm clamp diameter, designed for mountain biking enthusiasts seeking excellent control and comfort.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Swallow-Shaped Handlebar',
+      'Clamp Diameter': '31.8mm',
+      'Width': '750mm',
+      'Rise': '0mm',
+      'Back Sweep': '8°',
+      'Up Sweep': '5°',
+      'Weight': '275g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-004',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Swallow-shaped design provides excellent control and comfort',
+      '31.8mm clamp diameter compatible with most modern stems',
+      '750mm width offers balanced control and maneuverability',
+      'Ergonomic back sweep and up sweep for comfortable riding position',
+      'Lightweight design (275g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for cross-country, trail riding, and all-mountain biking',
+      'Easy installation with standard tools',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle swallow-shaped handlebar, 31.8mm clamp diameter, performance MTB handlebar, 750mm width, lightweight aluminum alloy, mountain bike parts, WAKE bicycle components',
+    usageScenarios: [
+      'Cross-country mountain biking',
+      'Trail riding',
+      'All-mountain riding',
+      'Enduro mountain biking',
+      'Bike upgrades for improved performance',
+      'Mid-range to high-end mountain bike builds'
+    ]
+  },
+  'wake-quick-release-clip-on-bike': {
+    title: 'WAKE Quick Release Clip-On Bike Handlebar Extender - Versatile Handlebar Accessory',
+    description: 'Practical quick-release clip-on bike handlebar extender, allowing riders to add additional hand positions for enhanced comfort during long rides.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Clip-On Handlebar Extender',
+      'Clamp Range': '22.2mm - 31.8mm',
+      'Length': '120mm',
+      'Weight': '150g per pair',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, Road Bikes, Hybrid Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-005',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Quick-release design for easy installation and removal',
+      'Adjustable clamp fits handlebars from 22.2mm to 31.8mm in diameter',
+      '120mm length provides additional hand positions for enhanced comfort',
+      'Lightweight design (150g per pair) minimizes weight addition',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for long-distance riding, touring, and commuting',
+      'Easy to adjust and customize for individual rider preferences',
+      'Compatible with most mountain, road, and hybrid bikes',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE quick release handlebar extender, clip-on bike handlebar, adjustable clamp, 22.2mm to 31.8mm, 120mm length, lightweight aluminum alloy, bicycle accessory',
+    usageScenarios: [
+      'Long-distance bike touring',
+      'Commuting on mixed terrain',
+      'Fitness riding',
+      'Road cycling',
+      'Hybrid bike riding',
+      'Bike upgrades for enhanced comfort during long rides'
+    ]
+  },
+  'wake-aluminum-alloy-road-bike-31': {
+    title: 'WAKE Aluminum Alloy Road Bike Handlebar 31.8mm - Aerodynamic and Lightweight',
+    description: 'High-performance aluminum alloy road bike handlebar with 31.8mm clamp diameter, designed for aerodynamic performance and lightweight construction.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Drop Handlebar',
+      'Clamp Diameter': '31.8mm',
+      'Width': '420mm',
+      'Drop': '120mm',
+      'Reach': '75mm',
+      'Weight': '320g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Road Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-006',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Aerodynamic drop handlebar design for reduced wind resistance',
+      '31.8mm clamp diameter compatible with most modern road bike stems',
+      '420mm width provides excellent control and aerodynamics',
+      'Ergonomic drop and reach for comfortable riding positions',
+      'Lightweight design (320g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for road cycling, racing, and endurance riding',
+      'Easy installation with standard tools',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE aluminum alloy road bike handlebar, 31.8mm clamp diameter, aerodynamic drop handlebar, 420mm width, lightweight road handlebar, road bike parts, WAKE bicycle components',
+    usageScenarios: [
+      'Road cycling and racing',
+      'Endurance riding',
+      'Time trial cycling',
+      'Triathlon training',
+      'Commuting on paved roads',
+      'Road bike upgrades for improved aerodynamics'
+    ]
+  },
+  // New products added
+  'mountain-bike-stem-lightweight-bicycle-stem': {
+    title: 'Mountain Bike Stem - Lightweight CNC Machined Bicycle Stem',
+    description: 'Premium lightweight CNC machined mountain bike stem, providing excellent stiffness and durability for mountain biking enthusiasts.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H2b227e2d01e941618652e76dd726df162.jpg?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Mountain Bike Stem',
+      'Clamp Diameter': '31.8mm',
+      'Steerer Tube Diameter': '28.6mm (1-1/8")',
+      'Length': '70mm',
+      'Rise': '0°',
+      'Weight': '130g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, MTB, XC, Trail',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-ST-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'CNC machined for precise dimensions and excellent stiffness',
+      '31.8mm clamp diameter compatible with most modern handlebars',
+      '70mm length provides optimal handling balance for mountain biking',
+      '0° rise for aggressive riding position',
+      'Lightweight design (130g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking, cross-country, and trail riding',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Mountain bike stem, lightweight bicycle stem, CNC machined stem, 31.8mm clamp diameter, 28.6mm steerer tube, 70mm length, black anodized stem, MTB stem, XC stem, trail stem',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Cross-country racing for efficient climbing and handling',
+      'Trail riding for versatile performance',
+      'Enduro mountain biking for aggressive riding',
+      'All-mountain riding for balanced performance',
+      'Bike upgrades for improved handling and weight reduction'
+    ]
+  },
+  'wake-mountain-handlebar-cnc-alloy-lightweight': {
+    title: 'WAKE Mountain Handlebar - CNC Alloy Lightweight Handlebar for MTB',
+    description: 'Premium CNC alloy lightweight mountain bike handlebar, designed for optimal control and comfort on rough terrain.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Mountain Bike Handlebar',
+      'Clamp Diameter': '31.8mm',
+      'Width': '760mm',
+      'Rise': '20mm',
+      'Back Sweep': '9°',
+      'Up Sweep': '5°',
+      'Weight': '280g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, MTB, XC, Trail',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-007',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'CNC machined for precise dimensions and excellent stiffness',
+      '31.8mm clamp diameter compatible with most modern stems',
+      '760mm width provides enhanced control on rough trails',
+      '20mm rise for comfortable riding position',
+      'Ergonomic 9° back sweep and 5° up sweep for reduced fatigue',
+      'Lightweight design (280g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking, cross-country, and trail riding',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE mountain handlebar, CNC alloy handlebar, lightweight MTB handlebar, 31.8mm clamp diameter, 760mm width, 20mm rise, black anodized handlebar, mountain bike parts, MTB handlebar',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Cross-country racing for efficient climbing and handling',
+      'Trail riding for versatile performance',
+      'Enduro mountain biking for aggressive riding',
+      'All-mountain riding for balanced performance',
+      'Bike upgrades for improved control and comfort'
+    ]
+  },
+  'alloy-riser-for-31-8mm-handlebar': {
+    title: 'Alloy Riser - 31.8mm Handlebar Riser for Mountain Bikes',
+    description: 'Premium alloy riser for 31.8mm handlebars, providing improved control and comfort for mountain biking enthusiasts.',
+    category: 'handlebar',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hcd9683318e20479bb90c20831a0a52f3W.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H8fc43378341940659a71c7633d324d2a9.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H05a5fe9454b44200b0dc48bfb6cff214t.jpg_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H64cc41c56ffb428ab9aa960152a259b0U.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H24199a76bf0a44598cb16aea8a0f347fj.png_960x960q80.jpg',
+      'https://s.alicdn.com/@sc04/kf/H9e480e478b354a29adfc74b9b65db5c8k.png_960x960q80.jpg'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Handlebar Riser',
+      'Clamp Diameter': '31.8mm',
+      'Rise': '30mm',
+      'Back Sweep': '8°',
+      'Up Sweep': '5°',
+      'Weight': '290g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, MTB, XC, Trail',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HB-008',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      '31.8mm clamp diameter compatible with most modern stems',
+      '30mm rise for comfortable upright riding position',
+      '8° back sweep and 5° up sweep for reduced rider fatigue',
+      'Lightweight design (290g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking, cross-country, and trail riding',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Alloy riser, 31.8mm handlebar riser, mountain bike riser, 30mm rise, 8° back sweep, 5° up sweep, black anodized riser, MTB riser, XC riser, trail riser',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Cross-country racing for efficient climbing and handling',
+      'Trail riding for versatile performance',
+      'Enduro mountain biking for aggressive riding',
+      'All-mountain riding for balanced performance',
+      'Bike upgrades for improved comfort and control'
+    ]
+  },
+  'aluminum-alloy-31-8-28-6': {
+    title: 'Aluminum Alloy Stem - 31.8mm x 28.6mm CNC Machined Stem for MTB',
+    description: 'Premium aluminum alloy stem with 31.8mm clamp diameter and 28.6mm steerer tube, CNC machined for precise performance.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He03652274a3e4bb59b3eccbb91f40b3ez.jpg?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Mountain Bike Stem',
+      'Clamp Diameter': '31.8mm',
+      'Steerer Tube Diameter': '28.6mm (1-1/8")',
+      'Length': '60mm',
+      'Rise': '6°',
+      'Weight': '120g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, MTB, XC, Trail',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-ST-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'CNC machined for precise dimensions and excellent stiffness',
+      '31.8mm clamp diameter compatible with most modern handlebars',
+      '60mm length provides optimal handling balance for mountain biking',
+      '6° rise for comfortable riding position',
+      'Lightweight design (120g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking, cross-country, and trail riding',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Aluminum alloy stem, 31.8mm x 28.6mm stem, CNC machined stem, mountain bike stem, 60mm length, 6° rise, black anodized stem, MTB stem, XC stem, trail stem',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Cross-country racing for efficient climbing and handling',
+      'Trail riding for versatile performance',
+      'Enduro mountain biking for aggressive riding',
+      'All-mountain riding for balanced performance',
+      'Bike upgrades for improved handling and weight reduction'
+    ]
+  },
+  'mtb-mountain-bike-stem-25-4mm': {
+    title: 'MTB Mountain Bike Stem - 25.4mm Clamp Diameter for Traditional Handlebars',
+    description: 'Premium mountain bike stem with 25.4mm clamp diameter, designed for traditional mountain bike handlebars.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H6e9394f046874e27ae8fb0457b94b9a1S.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Mountain Bike Stem',
+      'Clamp Diameter': '25.4mm',
+      'Steerer Tube Diameter': '28.6mm (1-1/8")',
+      'Length': '100mm',
+      'Rise': '0°',
+      'Weight': '150g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, MTB, Traditional Handlebars',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-ST-003',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      '25.4mm clamp diameter compatible with traditional mountain bike handlebars',
+      '100mm length provides stable handling for mountain biking',
+      '0° rise for aggressive riding position',
+      'Lightweight design (150g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking and trail riding',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'MTB mountain bike stem, 25.4mm clamp diameter, traditional handlebar stem, 100mm length, 0° rise, black anodized stem, mountain bike parts, MTB stem',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Trail riding for versatile performance',
+      'Recreational mountain biking for comfortable rides',
+      'Bike upgrades for traditional mountain bikes',
+      'Entry-level to mid-range mountain bike builds',
+      'Replacement stem for older mountain bikes'
+    ]
+  },
+  'mountain-bike-35-degree-aluminum-alloy': {
+    title: 'Mountain Bike Stem - 35 Degree Aluminum Alloy Stem for MTB',
+    description: 'Premium 35-degree aluminum alloy mountain bike stem, providing aggressive riding position and excellent handling.',
+    category: 'stem',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H64fefcf1abd845c7979210a58c792781K.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Mountain Bike Stem',
+      'Clamp Diameter': '31.8mm',
+      'Steerer Tube Diameter': '28.6mm (1-1/8")',
+      'Length': '50mm',
+      'Rise': '-35°',
+      'Weight': '140g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, MTB, XC, Trail',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-ST-004',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      '35-degree angle for aggressive riding position',
+      '31.8mm clamp diameter compatible with most modern handlebars',
+      '50mm length provides quick handling response for mountain biking',
+      'Lightweight design (140g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking, cross-country, and trail riding',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Mountain bike stem, 35-degree stem, aluminum alloy stem, 31.8mm clamp diameter, 28.6mm steerer tube, 50mm length, black anodized stem, MTB stem, XC stem, trail stem',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Cross-country racing for efficient climbing and handling',
+      'Trail riding for versatile performance',
+      'Enduro mountain biking for aggressive riding',
+      'All-mountain riding for balanced performance',
+      'Bike upgrades for improved handling and aggressive riding position'
+    ]
+  },
+  // Seatpost products
+  'bicycle-shock-absorber-seatpost-27-2': {
+    title: 'Bicycle Shock Absorber Seatpost 27.2mm - Premium Suspension Seat Post',
+    description: 'High-quality bicycle shock absorber seatpost with 27.2mm diameter, providing excellent comfort and vibration damping for mountain biking and long-distance riding.',
+    category: 'seatpost',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H679548ff4df24f7791ccabddad0c0ecae.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Shock Absorber Seatpost',
+      'Diameter': '27.2mm',
+      'Length': '350mm',
+      'Travel': '50mm',
+      'Adjustability': 'Spring Tension Adjustable',
+      'Weight': '650g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, Hybrid Bikes, Comfort Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SP-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      '50mm travel provides excellent vibration damping and comfort',
+      'Spring tension adjustable to suit different rider weights and preferences',
+      '27.2mm diameter compatible with most modern bike frames',
+      '350mm length for versatile fit on various bike sizes',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking, long-distance riding, and daily commuting',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle shock absorber seatpost, 27.2mm suspension seatpost, mountain bike seatpost, vibration damping seat post, comfortable bicycle seatpost, WAKE seatpost, bike suspension components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Long-distance bicycle touring and bikepacking',
+      'Daily commuting on uneven city roads',
+      'Hybrid bike riding for comfort and performance',
+      'Recreational cycling for enhanced comfort',
+      'Bike upgrades for improved rider comfort'
+    ]
+  },
+  'bicycle-seatpost-27-2-31-6mm': {
+    title: 'Bicycle Seatpost 27.2mm & 31.6mm - Premium Aluminum Alloy Seat Post',
+    description: 'High-quality bicycle seatpost available in 27.2mm and 31.6mm diameters, providing excellent stiffness and durability for various bike types.',
+    category: 'seatpost',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H27c9f85bb7244379b2b4868ad6d14e95S.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Standard Seatpost',
+      'Diameter': '27.2mm / 31.6mm',
+      'Length': '350mm / 400mm',
+      'Weight': '280g (27.2mm)',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, Road Bikes, Hybrid Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SP-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Available in 27.2mm and 31.6mm diameters to fit various bike frames',
+      '350mm and 400mm length options for versatile fit',
+      'Lightweight design (280g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain bikes, road bikes, and hybrid bikes',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle seatpost, 27.2mm seatpost, 31.6mm seatpost, aluminum alloy seat post, lightweight seatpost, WAKE seatpost, bike components, bicycle seat post',
+    usageScenarios: [
+      'Road cycling for speed and efficiency',
+      'Mountain biking on various terrains',
+      'Hybrid bike riding for versatile performance',
+      'Daily commuting on city roads',
+      'Bike upgrades for weight reduction',
+      'Custom bike builds and modifications'
+    ]
+  },
+  'bicycle-seatpost-25-4-27-2': {
+    title: 'Bicycle Seatpost 25.4mm & 27.2mm - Traditional and Modern Bike Compatibility',
+    description: 'High-quality bicycle seatpost available in 25.4mm and 27.2mm diameters, providing excellent compatibility with both traditional and modern bike frames.',
+    category: 'seatpost',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H62688f2ed6a744b59c5b3771995474c5n.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Standard Seatpost',
+      'Diameter': '25.4mm / 27.2mm',
+      'Length': '300mm / 350mm',
+      'Weight': '300g (27.2mm)',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Traditional Bikes, Modern Bikes, Mountain Bikes, Road Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SP-003',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Available in 25.4mm and 27.2mm diameters for wide compatibility',
+      '300mm and 350mm length options for versatile fit',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for both traditional and modern bike frames',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle seatpost, 25.4mm seatpost, 27.2mm seatpost, traditional bike seatpost, modern bike seatpost, WAKE seatpost, bike components',
+    usageScenarios: [
+      'Traditional bicycle restoration and upgrades',
+      'Modern bike modifications and custom builds',
+      'Mountain biking on various terrains',
+      'Road cycling for daily commuting',
+      'Hybrid bike riding for versatile performance',
+      'Bike repair and maintenance'
+    ]
+  },
+  // Seatpost-clamp products
+  'wake-bicycle-aluminum-alloy-seat-clamp': {
+    title: 'WAKE Bicycle Aluminum Alloy Seat Clamp - Lightweight and Durable',
+    description: 'High-quality aluminum alloy seat clamp for bicycles, providing secure seatpost retention with a lightweight design. As a factory, we offer OEM/ODM customization services to meet your specific requirements.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Bicycle Seat Clamp',
+      'Diameter': '31.8mm',
+      'Weight': '25g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Mountain Bikes, Road Bikes, Hybrid Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      '31.8mm diameter compatible with most modern bike frames',
+      'Lightweight design (25g) reduces overall bike weight',
+      'Durable black anodized finish for corrosion resistance',
+      'Easy installation with standard tools',
+      'Securely holds seatpost in place during aggressive riding',
+      'Factory-direct customization available for bulk orders',
+      'OEM/ODM services supported with custom logos and colors',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE bicycle aluminum alloy seat clamp, lightweight seat clamp, 31.8mm seat clamp, black anodized seat clamp, bike seat clamp, bicycle components, OEM seat clamp, ODM seat clamp',
+    usageScenarios: [
+      'Mountain biking on rough trails',
+      'Road cycling for speed and efficiency',
+      'Hybrid bike riding for versatile performance',
+      'Daily commuting on city roads',
+      'Bike upgrades and modifications',
+      'Custom bike builds and OEM/ODM orders'
+    ]
+  },
+  'wake-bike-seat-post-clamp-aluminium': {
+    title: 'WAKE Bike Seat Post Clamp Aluminium - Premium Quality',
+    description: 'Premium aluminum bike seat post clamp, designed for secure seatpost retention with a sleek appearance. We are a factory that specializes in producing high-quality bicycle components with customizable options.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Premium Aluminum Alloy',
+      'Type': 'Bike Seat Post Clamp',
+      'Diameter': '34.9mm',
+      'Weight': '30g',
+      'Finish': 'Sleek Silver Anodized',
+      'Compatibility': 'Mountain Bikes, MTB, All-Mountain Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Premium aluminum alloy construction for durability and strength',
+      '34.9mm diameter for compatibility with larger seat tubes',
+      'Sleek silver anodized finish for a premium appearance',
+      'Lightweight design (30g) for minimal weight addition',
+      'Secure clamping force to prevent seatpost slippage',
+      'Easy installation and adjustment',
+      'Factory-direct manufacturing with OEM/ODM capabilities',
+      'Custom colors and logos available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE bike seat post clamp, aluminium seat clamp, 34.9mm seat clamp, silver anodized seat clamp, mountain bike seat clamp, premium bike components, OEM bike clamp, ODM bike clamp',
+    usageScenarios: [
+      'Mountain biking on technical terrain',
+      'All-mountain riding for versatile performance',
+      'Enduro racing for aggressive riding',
+      'Bike upgrades for premium appearance',
+      'Custom bike builds with specific requirements',
+      'Bulk OEM/ODM orders for bike manufacturers'
+    ]
+  },
+  'bicycle-seat-tube-clamp-31-8': {
+    title: 'Bicycle Seat Tube Clamp 31.8mm - Secure Seatpost Retention',
+    description: 'Reliable bicycle seat tube clamp with 31.8mm diameter, ensuring secure seatpost retention for various bike types. As a factory, we provide flexible customization options to meet your brand needs.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Bicycle Seat Tube Clamp',
+      'Diameter': '31.8mm',
+      'Weight': '28g',
+      'Finish': 'Black Anodized',
+      'Compatibility': 'Road Bikes, Mountain Bikes, Hybrid Bikes',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-003',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability',
+      '31.8mm diameter compatible with most standard seat tubes',
+      'Black anodized finish for corrosion resistance and sleek appearance',
+      'Lightweight design (28g) for minimal weight impact',
+      'Secure clamping mechanism to prevent seatpost movement',
+      'Easy to install and adjust with standard tools',
+      'Factory-manufactured with strict quality control',
+      'OEM/ODM services available with custom branding',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle seat tube clamp, 31.8mm seat clamp, black anodized seat clamp, secure seatpost retention, bike seat clamp, bicycle components, OEM seat tube clamp, ODM seat tube clamp',
+    usageScenarios: [
+      'Road cycling for daily commuting',
+      'Mountain biking on various terrains',
+      'Hybrid bike riding for versatility',
+      'Bike repairs and replacements',
+      'Entry-level to mid-range bike builds',
+      'Bulk orders for bike retailers and manufacturers'
+    ]
+  },
+  'wake-aluminum-alloy-bike-seatpost-clamp': {
+    title: 'WAKE Aluminum Alloy Bike Seatpost Clamp - Factory Direct',
+    description: 'High-quality aluminum alloy bike seatpost clamp from our factory, offering reliable performance and customizable options. We specialize in OEM/ODM production to meet your specific requirements.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Quality Aluminum Alloy',
+      'Type': 'Bike Seatpost Clamp',
+      'Diameter': '31.6mm',
+      'Weight': '26g',
+      'Finish': 'Matte Black Anodized',
+      'Compatibility': 'Mountain Bikes, Road Bikes, MTB',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-004',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality aluminum alloy construction for durability and strength',
+      '31.6mm diameter for compatibility with standard seat tubes',
+      'Matte black anodized finish for a modern, stealthy appearance',
+      'Lightweight design (26g) for minimal weight addition',
+      'Secure clamping force to maintain seatpost position',
+      'Easy installation with standard hex wrench',
+      'Factory-direct pricing with OEM/ODM capabilities',
+      'Custom colors, sizes, and logos available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE aluminum alloy bike seatpost clamp, 31.6mm seat clamp, matte black seat clamp, factory direct seat clamp, bike components, OEM bike seatpost clamp, ODM bike seatpost clamp',
+    usageScenarios: [
+      'Mountain biking on rough trails',
+      'Road cycling for speed and efficiency',
+      'MTB riding for trail performance',
+      'Bike upgrades for modern appearance',
+      'Custom bike builds with specific requirements',
+      'Bulk OEM/ODM orders for bike brands'
+    ]
+  },
+  // Brake-lever products
+  'bicycle-disc-brake-140-160-180-203mm': {
+    title: 'Bicycle Disc Brake 140/160/180/203mm - Premium Rotor Disc Brake System',
+    description: 'High-quality bicycle disc brake with multiple rotor sizes available, providing excellent stopping power and reliability for various bike types.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Stainless Steel + Aluminum Alloy',
+      'Type': 'Disc Brake System',
+      'Rotor Sizes': '140mm, 160mm, 180mm, 203mm',
+      'Brake Type': 'Mechanical Disc Brake',
+      'Compatibility': 'Mountain Bikes, Road Bikes, Hybrid Bikes',
+      'Weight': '350g (front brake set)',
+      'Finish': 'Silver + Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-BD-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality stainless steel rotor for excellent heat dissipation and durability',
+      'Multiple rotor sizes available to suit different bike types and riding styles',
+      'Mechanical disc brake system for reliable stopping power',
+      'Easy installation and adjustment',
+      'Compatible with most modern bike frames and wheels',
+      'Durable construction for long-lasting performance',
+      'Suitable for mountain biking, road cycling, and hybrid bikes',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle disc brake, 140mm rotor, 160mm rotor, 180mm rotor, 203mm rotor, mechanical disc brake, mountain bike brake, road bike brake, hybrid bike brake, WAKE disc brake',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for daily commuting and long-distance riding',
+      'Hybrid bike riding for versatile performance',
+      'Electric bike applications',
+      'Bike upgrades for improved stopping power',
+      'Custom bike builds and modifications'
+    ]
+  },
+  'mountain-bike-stainless-steel-disc-brake': {
+    title: 'Mountain Bike High-Quality Stainless Steel Disc Brake - Reliable Stopping Power',
+    description: 'Premium stainless steel disc brake for mountain bikes, providing exceptional stopping power and durability for aggressive riding conditions.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Quality Stainless Steel',
+      'Type': 'Disc Brake System',
+      'Rotor Size': '160mm',
+      'Brake Type': 'Hydraulic Disc Brake',
+      'Compatibility': 'Mountain Bikes, Enduro Bikes, Downhill Bikes',
+      'Weight': '280g (front brake set)',
+      'Finish': 'Silver',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-BD-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality stainless steel construction for exceptional durability and corrosion resistance',
+      'Hydraulic disc brake system for powerful and consistent stopping power',
+      '160mm rotor size optimized for mountain biking',
+      'Suitable for aggressive riding conditions',
+      'Easy installation and maintenance',
+      'Compatible with most modern mountain bike frames',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Mountain bike disc brake, stainless steel disc brake, hydraulic disc brake, 160mm rotor, enduro brake, downhill brake, WAKE mountain bike brake, mountain bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Enduro racing for aggressive riding',
+      'Downhill mountain biking for maximum stopping power',
+      'All-mountain riding for versatile performance',
+      'Bike upgrades for improved braking performance',
+      'Custom mountain bike builds'
+    ]
+  },
+  'bicycle-disc-brake-front-rear': {
+    title: 'Bicycle Disc Brake Front and Rear - Complete Brake System',
+    description: 'Complete bicycle disc brake system including front and rear brakes, providing excellent stopping power and reliability for various bike applications.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Aluminum Alloy + Stainless Steel',
+      'Type': 'Complete Disc Brake System',
+      'Rotor Size': '160mm (front and rear)',
+      'Brake Type': 'Mechanical Disc Brake',
+      'Compatibility': 'Mountain Bikes, Road Bikes, Hybrid Bikes, Electric Bikes',
+      'Weight': '650g (complete system)',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-BD-003',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Complete disc brake system including front and rear brakes',
+      'Mechanical disc brake design for reliable stopping power',
+      '160mm rotors for balanced performance',
+      'Aluminum alloy construction for lightweight and durability',
+      'Easy installation and adjustment',
+      'Compatible with a wide range of bike types',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle disc brake front and rear, complete brake system, mechanical disc brake, 160mm rotor, mountain bike brake, road bike brake, hybrid bike brake, WAKE disc brake',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Road cycling for daily commuting',
+      'Hybrid bike riding for versatile performance',
+      'Electric bike applications',
+      'Bike upgrades for improved braking',
+      'New bike builds and complete systems'
+    ]
+  },
+  'wake-mtb-hydraulic-disc-brakes': {
+    title: 'WAKE MTB Hydraulic Disc Brakes - Aluminum Alloy Brake System',
+    description: 'Premium WAKE hydraulic disc brakes for mountain bikes, featuring aluminum alloy construction and exceptional stopping power for aggressive riding.',
+    category: 'brake-lever',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Premium Aluminum Alloy',
+      'Type': 'Hydraulic Disc Brake System',
+      'Rotor Size': '180mm (front), 160mm (rear)',
+      'Brake Type': 'Hydraulic Disc Brake',
+      'Compatibility': 'Mountain Bikes, Enduro Bikes, All-Mountain Bikes',
+      'Weight': '260g (front brake set)',
+      'Finish': 'Black + Red Accents',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-BD-004',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Premium aluminum alloy construction for lightweight and durability',
+      'Hydraulic disc brake system for powerful and consistent stopping power',
+      'Dual rotor sizes: 180mm front, 160mm rear for balanced performance',
+      'Suitable for aggressive mountain biking',
+      'Sleek design with red accents for visual appeal',
+      'Easy installation and maintenance',
+      'Compatible with most modern mountain bike frames',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE MTB hydraulic disc brakes, aluminum alloy brake system, 180mm rotor, 160mm rotor, mountain bike hydraulic brake, enduro brake, all-mountain brake, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Enduro racing for aggressive riding',
+      'All-mountain riding for versatile performance',
+      'Trail riding for enhanced control',
+      'Bike upgrades for premium braking performance',
+      'Custom mountain bike builds'
+    ]
+  },
+  // Freewheel-chain products
+  'chain-6-7-8-speed-116-links': {
+    title: 'Bicycle Chain 6/7/8 Speed 116 Links - Durable Bike Chain',
+    description: 'High-quality bicycle chain compatible with 6, 7, and 8-speed systems, designed for reliable performance and durability on various bike types.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/A16ffd0d44969430faa4aca8309f5d2acX.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Steel',
+      'Type': 'Bicycle Chain',
+      'Speed Compatibility': '6/7/8 Speed',
+      'Number of Links': '116',
+      'Compatibility': 'Mountain Bikes, Road Bikes, Hybrid Bikes',
+      'Weight': '320g',
+      'Finish': 'Silver',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-CH-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength steel construction for durability and long-lasting performance',
+      'Compatible with 6, 7, and 8-speed systems, providing versatile fit for various bike types',
+      '116 links for standard bike applications',
+      'Smooth operation for efficient power transfer',
+      'Easy installation and maintenance',
+      'Durable silver finish for corrosion resistance',
+      'Suitable for mountain bikes, road bikes, and hybrid bikes',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle chain 6 7 8 speed, 116 links bike chain, durable bike chain, mountain bike chain, road bike chain, hybrid bike chain, WAKE bike chain, bike components',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Road cycling for daily commuting',
+      'Hybrid bike riding for versatile performance',
+      'Bike repairs and replacements',
+      'Entry-level to mid-range bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'mountain-bike-12-speed-flywheel-11-50t': {
+    title: 'Mountain Bike 12 Speed Flywheel 11-50T - Wide Range Cassette',
+    description: 'Premium 12-speed mountain bike flywheel with 11-50T range, designed for optimal gear ratios and smooth shifting performance.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H085367e245bc47e4840b7f2d86989e3aj.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Aluminum Alloy + Steel',
+      'Type': 'Mountain Bike Flywheel',
+      'Speed Compatibility': '12 Speed',
+      'Cog Range': '11-50T',
+      'Compatibility': 'Mountain Bikes, Enduro Bikes, All-Mountain Bikes',
+      'Weight': '450g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-FW-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Premium aluminum alloy and steel construction for lightweight and durability',
+      '12-speed compatibility for modern mountain bike drivetrains',
+      'Wide 11-50T range for optimal gear ratios on climbs and descents',
+      'Smooth shifting performance for efficient riding',
+      'Durable black finish for corrosion resistance',
+      'Easy installation and maintenance',
+      'Compatible with most modern mountain bike hubs',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Mountain bike 12 speed flywheel, 11-50T cassette, wide range cassette, mountain bike freewheel, bike components, WAKE flywheel, 12 speed cassette',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Enduro racing for aggressive riding',
+      'All-mountain riding for versatile performance',
+      'Trail riding for enhanced control',
+      'Bike upgrades for modern drivetrains',
+      'Custom mountain bike builds'
+    ]
+  },
+  'mountain-bike-9-10-11-speed-freewheel': {
+    title: 'Mountain Bike 9/10/11 Speed Freewheel - Versatile Cassette',
+    description: 'Versatile mountain bike freewheel compatible with 9, 10, and 11-speed systems, designed for reliable performance across various riding conditions.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H040677a47a6947c0b4c056ff737927b3j.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Steel',
+      'Type': 'Mountain Bike Freewheel',
+      'Speed Compatibility': '9/10/11 Speed',
+      'Cog Range': '11-42T',
+      'Compatibility': 'Mountain Bikes, Hybrid Bikes',
+      'Weight': '400g',
+      'Finish': 'Silver',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-FW-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength steel construction for durability and long-lasting performance',
+      'Compatible with 9, 10, and 11-speed systems, providing versatile fit',
+      '11-42T range for balanced gear ratios',
+      'Smooth shifting performance for efficient riding',
+      'Durable silver finish for corrosion resistance',
+      'Easy installation and maintenance',
+      'Compatible with most modern mountain bike hubs',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Mountain bike 9 10 11 speed freewheel, versatile cassette, bike freewheel, mountain bike components, WAKE freewheel, bike cassette, 11-42T cassette',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Hybrid bike riding for versatile performance',
+      'Bike repairs and replacements',
+      'Mid-range to high-end bike builds',
+      'Bulk orders for bike manufacturers and retailers',
+      'Upgrades for existing bike systems'
+    ]
+  },
+  'wake-bicycle-chain-12-speed-126-links': {
+    title: 'WAKE Bicycle Chain 12 Speed 126 Links - Premium Bike Chain',
+    description: 'Premium WAKE 12-speed bicycle chain with 126 links, designed for smooth operation and durable performance on modern bike systems.',
+    category: 'freewheel-chain',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4539701167824d8485f9ab7cdfaa743bY.jpg?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Premium Steel with Nickel Plating',
+      'Type': 'Bicycle Chain',
+      'Speed Compatibility': '12 Speed',
+      'Number of Links': '126',
+      'Compatibility': 'Mountain Bikes, Road Bikes',
+      'Weight': '280g',
+      'Finish': 'Nickel Plated',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-CH-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Premium steel construction with nickel plating for durability and corrosion resistance',
+      '12-speed compatibility for modern bike drivetrains',
+      '126 links for standard bike applications',
+      'Smooth operation for efficient power transfer',
+      'Easy installation and maintenance',
+      'Nickel-plated finish for premium appearance',
+      'Suitable for mountain bikes and road bikes',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE bicycle chain 12 speed, 126 links bike chain, premium bike chain, mountain bike chain, road bike chain, nickel plated chain, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for speed and efficiency',
+      'Enduro racing for aggressive riding',
+      'All-mountain riding for versatile performance',
+      'Bike upgrades for modern drivetrains',
+      'Custom bike builds and modifications'
+    ]
+  },
+  // Chainwheel-crank products
+  'wake-104-bcd-round-aluminium-alloy-crankset': {
+    title: 'WAKE 104 BCD Round Aluminium Alloy Crankset - Lightweight Performance',
+    description: 'Premium WAKE 104 BCD round aluminium alloy crankset, designed for lightweight performance and durability on mountain bikes.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hbbe60c14572d4e858edc300fd1c9eb10X.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminium Alloy',
+      'Type': 'Mountain Bike Crankset',
+      'BCD': '104mm',
+      'Crank Length': '170mm',
+      'Chainring Size': '32T',
+      'Compatibility': 'Mountain Bikes',
+      'Weight': '580g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-CR-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminium alloy construction for lightweight performance',
+      '104 BCD design for wide compatibility with chainrings',
+      '170mm crank length for optimal power transfer',
+      'Durable black anodized finish for corrosion resistance',
+      'Lightweight design (580g) reduces overall bike weight',
+      'Suitable for mountain biking and trail riding',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE 104 BCD crankset, round aluminium alloy crankset, lightweight mountain bike crankset, 170mm crank length, 32T chainring, black anodized crankset, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Trail riding for versatile performance',
+      'Cross-country racing for efficiency',
+      'Bike upgrades for weight reduction',
+      'Custom mountain bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'bicycle-crankset-104bcd-32-34-36t': {
+    title: 'Bicycle Crankset 104BCD 32/34/36T - Versatile Chainring Options',
+    description: 'Versatile bicycle crankset with 104BCD and interchangeable 32/34/36T chainrings, designed for various riding conditions.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H88e19d9d4018432a919b9496b65d6277N.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminium Alloy',
+      'Type': 'Mountain Bike Crankset',
+      'BCD': '104mm',
+      'Crank Length': '170mm',
+      'Chainring Sizes': '32T/34T/36T (interchangeable)',
+      'Compatibility': 'Mountain Bikes, Hybrid Bikes',
+      'Weight': '620g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-CR-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminium alloy construction for durability',
+      '104 BCD design for wide compatibility',
+      '170mm crank length for optimal power transfer',
+      'Interchangeable 32/34/36T chainrings for versatile riding',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain bikes and hybrid bikes',
+      'Easy installation and chainring swapping',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle crankset 104BCD, 32/34/36T chainrings, versatile mountain bike crankset, interchangeable chainrings, 170mm crank length, black anodized crankset, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Hybrid bike riding for versatile performance',
+      'Trail riding for different conditions',
+      'Bike upgrades for customizable performance',
+      'Entry-level to mid-range bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'wake-bicycle-crankset-170mm-104-bcd': {
+    title: 'WAKE Bicycle Crankset 170mm 104 BCD - Premium Performance',
+    description: 'Premium WAKE bicycle crankset with 170mm length and 104 BCD, designed for optimal performance on mountain bikes.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4b4ccddd348d4ebdbdb0bf3be6354da59.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminium Alloy',
+      'Type': 'Mountain Bike Crankset',
+      'BCD': '104mm',
+      'Crank Length': '170mm',
+      'Chainring Size': '32T',
+      'Compatibility': 'Mountain Bikes',
+      'Weight': '590g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-CR-003',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminium alloy construction for durability and lightweight performance',
+      '104 BCD design for wide compatibility with chainrings',
+      '170mm crank length for optimal power transfer',
+      '32T chainring for efficient climbing and flat terrain',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking and trail riding',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE bicycle crankset 170mm, 104 BCD crankset, premium mountain bike crankset, 32T chainring, black anodized crankset, WAKE bike components, mountain bike parts',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Trail riding for versatile performance',
+      'Cross-country racing for efficiency',
+      'Bike upgrades for improved performance',
+      'Custom mountain bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'wake-bicycle-crankset-104bcd-32-34t': {
+    title: 'WAKE Bicycle Crankset 104BCD 32/34T - Dual Chainring Option',
+    description: 'WAKE bicycle crankset with 104BCD and dual 32/34T chainring options, designed for adaptable performance on various terrains.',
+    category: 'chainwheel-crank',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H4c661dd5c8c544b4accf4c467d09935fF.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminium Alloy',
+      'Type': 'Mountain Bike Crankset',
+      'BCD': '104mm',
+      'Crank Length': '170mm',
+      'Chainring Sizes': '32T/34T (interchangeable)',
+      'Compatibility': 'Mountain Bikes',
+      'Weight': '600g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-CR-004',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminium alloy construction for durability and lightweight performance',
+      '104 BCD design for wide compatibility',
+      '170mm crank length for optimal power transfer',
+      'Interchangeable 32/34T chainrings for adaptable performance',
+      'Durable black anodized finish for corrosion resistance',
+      'Suitable for mountain biking and trail riding',
+      'Easy installation and chainring swapping',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE bicycle crankset 104BCD, dual 32/34T chainring, adaptable mountain bike crankset, interchangeable chainrings, 170mm crank length, black anodized crankset, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Trail riding for different conditions',
+      'Cross-country racing for efficiency',
+      'Bike upgrades for adaptable performance',
+      'Mid-range to high-end bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  // Transmission products
+  'wake-mountain-bike-transmission-lever-brake': {
+    title: 'WAKE Mountain Bike Transmission Lever & Brake - 3x7/8 Speed',
+    description: 'Premium WAKE mountain bike transmission lever and brake system, designed for smooth shifting and reliable braking performance on 3x7/8 speed systems.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H90ed8e9147434b7c97595485f8e91ccek.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Quality Plastic',
+      'Type': 'Mountain Bike Transmission Lever & Brake',
+      'Speed Compatibility': '3x7 Speed, 3x8 Speed',
+      'Compatibility': 'Mountain Bikes',
+      'Weight': '700g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-TL-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality plastic construction for durability and lightweight performance',
+      'Smooth shifting performance for 3x7/8 speed systems',
+      'Reliable braking system for safe riding',
+      'Easy installation with standard tools',
+      'Ergonomic design for comfortable operation',
+      'Suitable for mountain biking and trail riding',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE mountain bike transmission lever, brake lever, 3x7 speed, 3x8 speed, mountain bike shifters, bike brake levers, WAKE bike components, bicycle transmission',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Trail riding for versatile performance',
+      'Cross-country racing for efficiency',
+      'Bike upgrades for improved shifting and braking',
+      'Mid-range to high-end bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  '24-27-30-speed-mountain-bike-transmission': {
+    title: '24-27-30 Speed Mountain Bike Transmission - Complete System',
+    description: 'Complete mountain bike transmission system compatible with 24, 27, and 30-speed configurations, designed for smooth shifting and reliable performance.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H939907b324af43498eae268946ff7e3dG.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Aluminum Alloy + Plastic',
+      'Type': 'Complete Mountain Bike Transmission System',
+      'Speed Compatibility': '24 Speed, 27 Speed, 30 Speed',
+      'Compatibility': 'Mountain Bikes',
+      'Weight': '900g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-TS-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality aluminum alloy and plastic construction for durability',
+      'Complete transmission system for 24/27/30 speed configurations',
+      'Smooth shifting performance for efficient riding',
+      'Easy installation with standard tools',
+      'Reliable performance on various terrains',
+      'Suitable for mountain biking and trail riding',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: '24-27-30 speed mountain bike transmission, complete transmission system, mountain bike shifters, bike derailleurs, WAKE transmission, bicycle components, mountain bike parts',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Trail riding for different conditions',
+      'Cross-country racing for efficiency',
+      'Bike upgrades for complete transmission replacement',
+      'New bike builds and custom configurations',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'bicycle-24-27-30-speed-front-derailleur-set': {
+    title: 'Bicycle 24/27/30 Speed Front Derailleur Set - WAKE MTB Shifter',
+    description: 'Premium WAKE MTB front derailleur set compatible with 24, 27, and 30-speed systems, featuring aluminum alloy construction for durable performance.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hf0df3b90e414412aa67e46daba1bbcfeW.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Aluminum Alloy',
+      'Type': 'Mountain Bike Front Derailleur Set',
+      'Speed Compatibility': '24 Speed, 27 Speed, 30 Speed',
+      'Compatibility': 'Mountain Bikes',
+      'Weight': '900g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-FD-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality aluminum alloy construction for durability and lightweight performance',
+      'Compatible with 24/27/30 speed systems',
+      'Smooth shifting performance for efficient riding',
+      'Easy installation with standard tools',
+      'Durable black finish for corrosion resistance',
+      'Suitable for mountain biking and trail riding',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle 24-27-30 speed front derailleur, WAKE MTB shifter, aluminum alloy derailleur, mountain bike front derailleur, bike transmission, bicycle components, mountain bike parts',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Trail riding for different conditions',
+      'Cross-country racing for efficiency',
+      'Bike upgrades for improved front shifting',
+      'New bike builds and custom configurations',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'bike-rear-derailleur-7-8-9-10-speed': {
+    title: 'Bike Rear Derailleur 7/8/9/10 Speed - Direct Mount',
+    description: 'Premium WAKE rear derailleur compatible with 7, 8, 9, and 10-speed systems, featuring direct mount design for easy installation and reliable performance.',
+    category: 'transmission',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H41c62e3e5c524cd794375d7efbd47598L.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Plastic + Steel',
+      'Type': 'Mountain Bike Rear Derailleur',
+      'Speed Compatibility': '7 Speed, 8 Speed, 9 Speed, 10 Speed',
+      'Mount Type': 'Direct Mount',
+      'Compatibility': 'Mountain Bikes',
+      'Weight': '400g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-RD-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality plastic and steel construction for durability',
+      'Compatible with 7/8/9/10 speed systems',
+      'Direct mount design for easy installation',
+      'Smooth shifting performance for efficient riding',
+      'Reliable performance on various terrains',
+      'Suitable for mountain biking and trail riding',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bike rear derailleur 7-8-9-10 speed, direct mount derailleur, mountain bike rear derailleur, WAKE derailleur, bicycle transmission, bike components, mountain bike parts',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Trail riding for different conditions',
+      'Cross-country racing for efficiency',
+      'Bike upgrades for improved rear shifting',
+      'New bike builds and custom configurations',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  // Headset-bb products
+  'wake-hanging-core-expansion-front-fork': {
+    title: 'WAKE Hanging Core Expansion Front Fork - Premium Bicycle Headset',
+    description: 'High-quality WAKE hanging core expansion front fork headset, designed for reliable performance and easy installation on various bike types.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hfa00826cd7804bd6b7ef4150bacf6ef3a.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Quality Aluminum Alloy',
+      'Type': 'Bicycle Headset',
+      'Compatibility': 'Mountain Bikes, Road Bikes',
+      'Weight': '350g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HS-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Premium aluminum alloy construction for durability and lightweight performance',
+      'Hanging core expansion design for secure installation',
+      'Compatible with various bike types including mountain bikes and road bikes',
+      'Smooth operation for enhanced riding experience',
+      'Durable black finish for corrosion resistance',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE hanging core expansion front fork, bicycle headset, premium headset, mountain bike headset, road bike headset, aluminum alloy headset, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for speed and efficiency',
+      'Bike upgrades and replacements',
+      'Custom bike builds and modifications',
+      'Bulk orders for bike manufacturers and retailers',
+      'Entry-level to high-end bike applications'
+    ]
+  },
+  'bicycle-one-piece-68-73mm-bottom-bracket': {
+    title: 'Bicycle One-piece 68-73mm Bottom Bracket - Reliable Performance',
+    description: 'High-quality one-piece bottom bracket compatible with 68-73mm shells, designed for reliable performance on various bike types.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55529d66e5c64d208ffd0c902292b606R.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Premium Steel',
+      'Type': 'One-piece Bottom Bracket',
+      'Shell Width': '68-73mm',
+      'Compatibility': 'Mountain Bikes, Road Bikes, Hybrid Bikes',
+      'Weight': '500g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-BB-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality steel construction for durability and reliable performance',
+      'One-piece design for easy installation',
+      'Compatible with 68-73mm bottom bracket shells',
+      'Suitable for various bike types including mountain, road, and hybrid bikes',
+      'Smooth operation for efficient power transfer',
+      'Durable black finish for corrosion resistance',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle one-piece bottom bracket, 68-73mm bottom bracket, reliable performance bottom bracket, mountain bike bottom bracket, road bike bottom bracket, WAKE bottom bracket',
+    usageScenarios: [
+      'Mountain biking on various terrains',
+      'Road cycling for speed and efficiency',
+      'Hybrid bike riding for versatile performance',
+      'Bike repairs and replacements',
+      'Entry-level to mid-range bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'wake-one-piece-68-73mm-bicycle-bottom-bracket': {
+    title: 'WAKE One-Piece 68-73mm Bicycle Bottom Bracket - Premium Quality',
+    description: 'Premium WAKE one-piece bottom bracket compatible with 68-73mm shells, featuring high-quality construction for optimal performance.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H9a79c5bc02934530900ea66efac9f856p.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Premium Steel Alloy',
+      'Type': 'One-piece Bottom Bracket',
+      'Shell Width': '68-73mm',
+      'Compatibility': 'Mountain Bikes, Road Bikes, BMX',
+      'Weight': '480g',
+      'Finish': 'Black',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-BB-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Premium steel alloy construction for durability and strength',
+      'One-piece design for easy installation and maintenance',
+      'Compatible with 68-73mm bottom bracket shells',
+      'Suitable for mountain bikes, road bikes, and BMX bikes',
+      'Smooth operation for efficient power transfer',
+      'Durable black finish for corrosion resistance',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE one-piece bottom bracket, 68-73mm bicycle bottom bracket, premium bottom bracket, mountain bike bottom bracket, road bike bottom bracket, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for speed and efficiency',
+      'BMX riding for stunt and freestyle',
+      'Bike upgrades for improved performance',
+      'Custom bike builds and modifications',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'mountain-bike-heat-treatment-hanging-core': {
+    title: 'Mountain Bike Heat Treatment Hanging Core - Premium Quality',
+    description: 'High-quality heat-treated hanging core for mountain bike front forks, designed for enhanced durability and performance.',
+    category: 'headsets-bb',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H1bd968f76d064aaf8318848b5bf85759G.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Heat-Treated Aluminum Alloy',
+      'Type': 'Bicycle Hanging Core',
+      'Compatibility': 'Mountain Bikes, Front Forks',
+      'Weight': '320g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-HC-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Heat-treated aluminum alloy construction for enhanced durability',
+      'Designed specifically for mountain bike front forks',
+      'Black anodized finish for corrosion resistance and sleek appearance',
+      'Smooth operation for improved riding experience',
+      'Easy installation with standard tools',
+      'Lightweight design to reduce overall bike weight',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Mountain bike heat treatment hanging core, premium hanging core, aluminum alloy hanging core, mountain bike front fork parts, WAKE bike components, heat-treated headset',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Enduro racing for aggressive riding',
+      'All-mountain riding for versatile performance',
+      'Bike upgrades for enhanced durability',
+      'Custom mountain bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  // Seatpost-clamp products
+  'wake-bicycle-aluminum-alloy-seat-clamp': {
+    title: 'WAKE Bicycle Aluminum Alloy Seat Clamp - Premium Quality',
+    description: 'High-quality WAKE bicycle aluminum alloy seat clamp, designed for secure seatpost retention and easy adjustment.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/Hb31b7532b1c14e53bca71b3919b5df40Y.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Bicycle Seat Clamp',
+      'Compatibility': 'Most bicycle frames',
+      'Weight': '35g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-001',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      'Secure seatpost retention with easy adjustment',
+      'Black anodized finish for corrosion resistance and sleek appearance',
+      'Lightweight design (35g) to reduce overall bike weight',
+      'Suitable for most bicycle frames',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE bicycle aluminum alloy seat clamp, premium seat clamp, lightweight seat clamp, black anodized seat clamp, bicycle seatpost clamp, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for speed and efficiency',
+      'Hybrid bike riding for versatile performance',
+      'Bike upgrades for secure seatpost retention',
+      'Custom bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'wake-bike-seat-post-clamp-aluminium': {
+    title: 'WAKE Bike Seat Post Clamp Aluminium - Durable and Reliable',
+    description: 'Durable WAKE bike seat post clamp made from high-quality aluminum, designed for reliable seatpost retention and long-lasting performance.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H60c8115fc06e49199d0e06ffe477deb2d.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Quality Aluminum',
+      'Type': 'Bicycle Seat Post Clamp',
+      'Compatibility': 'Most bicycle frames',
+      'Weight': '40g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-002',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-quality aluminum construction for durability and reliability',
+      'Reliable seatpost retention for safe riding',
+      'Black anodized finish for corrosion resistance and sleek appearance',
+      'Lightweight design (40g) to reduce overall bike weight',
+      'Suitable for most bicycle frames',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE bike seat post clamp aluminium, durable seat clamp, reliable seatpost retention, black anodized seat clamp, bicycle seatpost clamp, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for speed and efficiency',
+      'Hybrid bike riding for versatile performance',
+      'Bike upgrades for reliable seatpost retention',
+      'Custom bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'bicycle-seat-tube-clamp-31-8': {
+    title: 'Bicycle Seat Tube Clamp 31.8mm - Secure and Easy to Use',
+    description: 'Secure bicycle seat tube clamp with 31.8mm diameter, designed for easy installation and reliable seatpost retention.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H55ffbdc267f44d988344767dc545cdf3r.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'High-Strength Aluminum Alloy',
+      'Type': 'Bicycle Seat Tube Clamp',
+      'Diameter': '31.8mm',
+      'Compatibility': 'Most bicycle frames with 31.8mm seat tube',
+      'Weight': '38g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-003',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'High-strength aluminum alloy construction for durability and lightweight performance',
+      '31.8mm diameter suitable for most bicycle frames',
+      'Secure seatpost retention with easy adjustment',
+      'Black anodized finish for corrosion resistance and sleek appearance',
+      'Lightweight design (38g) to reduce overall bike weight',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'Bicycle seat tube clamp 31.8mm, secure seat clamp, easy to use seatpost clamp, black anodized seat clamp, bicycle seatpost clamp, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for speed and efficiency',
+      'Hybrid bike riding for versatile performance',
+      'Bike upgrades for secure seatpost retention',
+      'Custom bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  },
+  'wake-aluminum-alloy-bike-seatpost-clamp': {
+    title: 'WAKE Aluminum Alloy Bike Seatpost Clamp - Premium Performance',
+    description: 'Premium WAKE aluminum alloy bike seatpost clamp, designed for superior performance and durability.',
+    category: 'seatpost-clamp',
+    images: [
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close',
+      'https://s.alicdn.com/@sc04/kf/H166b40b300d04985bbdbf57dc43d43d01.png?avif=close&webp=close'
+    ],
+    specifications: {
+      'Material': 'Premium Aluminum Alloy',
+      'Type': 'Bicycle Seatpost Clamp',
+      'Compatibility': 'Most bicycle frames',
+      'Weight': '32g',
+      'Finish': 'Black Anodized',
+      'Origin': 'Guangdong, China',
+      'Model': 'WK-SC-004',
+      'Warranty': '12 Months'
+    },
+    features: [
+      'Premium aluminum alloy construction for superior performance and durability',
+      'Lightweight design (32g) to reduce overall bike weight',
+      'Secure seatpost retention with easy adjustment',
+      'Black anodized finish for corrosion resistance and sleek appearance',
+      'Suitable for most bicycle frames',
+      'Easy installation with standard tools',
+      'Factory-direct customization available for bulk orders',
+      'Backed by WAKEs 12-month warranty'
+    ],
+    manufacturer: {
+      'Name': 'WAKE',
+      'Export Markets': 'Indonesia, Turkey, Colombia, USA, Germany, Australia',
+      'Rating': '97.2% positive customer feedback',
+      'Reviews': '138 verified reviews',
+      'Established': 'Specialized in bicycle components manufacturing',
+      'Certifications': 'ISO 9001 Quality Management System'
+    },
+    seoKeywords: 'WAKE aluminum alloy bike seatpost clamp, premium performance seat clamp, lightweight seat clamp, black anodized seat clamp, bicycle seatpost clamp, WAKE bike components',
+    usageScenarios: [
+      'Mountain biking on rough trails and technical terrain',
+      'Road cycling for speed and efficiency',
+      'Hybrid bike riding for versatile performance',
+      'Bike upgrades for premium seatpost retention',
+      'Custom bike builds',
+      'Bulk orders for bike manufacturers and retailers'
+    ]
+  }
+};
+
+const { category, product } = Astro.params;
+const productInfo = productData[product] || {
+  title: 'Product Not Found',
+  description: 'The requested product could not be found.',
+  price: '',
+  specifications: {},
+  features: [],
+  manufacturer: {}
+};
+
+const categoryName = categoryNames[category] || category;
+
+// Generate dynamic meta tags for SEO
+const title = `${productInfo.title} | Wake Bikes`;
+const description = productInfo.description;
+---
+
+<MainLayout title={title} description={description}>
+  <section class="product-detail-page">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; 
+        <a href="/products">Products</a> &gt; 
+        <a href={`/products/${category}`}>{categoryName}</a> &gt; 
+        <span>{productInfo.title}</span>
+      </div>
+      
+      <div class="product-detail-grid">
+        <!-- Product Images -->
+        <div class="product-images">
+          <div class="main-image">
+            <img 
+              id="mainProductImage"
+              src={productInfo.images[0]} 
+              alt={`${productInfo.title} - Front view`} 
+              width="600" 
+              height="400" 
+            />
+          </div>
+          <!-- Additional images -->
+          <div class="thumbnail-images">
+            {productInfo.images.map((image, index) => {
+              const altDescriptions = [
+                `${productInfo.title} - Front view`,
+                `${productInfo.title} - Side view`,
+                `${productInfo.title} - Detail view`,
+                `${productInfo.title} - Suspension mechanism`,
+                `${productInfo.title} - Fork leg detail`,
+                `${productInfo.title} - Upper tube view`
+              ];
+              return (
+                <div 
+                  class={`thumbnail ${index === 0 ? 'active' : ''}`} 
+                  key={index}
+                  data-index="${index}"
+                >
+                  <img 
+                    src={image} 
+                    alt={altDescriptions[index] || `${productInfo.title} - Image ${index + 1}`} 
+                    width="100" 
+                    height="100" 
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        
+        <!-- Product Info -->
+        <div class="product-info">
+          <h1>{productInfo.title}</h1>
+          <div class="product-manufacturer">
+            <span class="manufacturer-name">{productInfo.manufacturer.Name || 'WAKE'}</span>
+            <div class="manufacturer-rating">
+              <span class="rating">{productInfo.manufacturer.Rating || '97.2% positive feedback'}</span>
+              <span class="reviews">({productInfo.manufacturer.Reviews || '138 reviews'})</span>
+            </div>
+          </div>
+          
+          <div class="product-short-description">
+            <p>{productInfo.description}</p>
+          </div>
+          
+          <div class="product-actions">
+            <button id="requestQuoteBtn" class="btn btn-primary">Request Quote</button>
+          </div>
+          
+          <div class="product-export-markets">
+            <strong>Export Markets:</strong> {productInfo.manufacturer.ExportMarkets || 'Indonesia, Turkey, Colombia'}
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product Details -->
+      <div class="product-details-section">
+        <!-- Features -->
+        <div class="features-section">
+          <h2>Product Features</h2>
+          <ul class="features-list">
+            {productInfo.features.map((feature, index) => (
+              <li key={index}>{feature}</li>
+            ))}
+          </ul>
+        </div>
+        
+        <!-- Specifications -->
+        <div class="specifications-section">
+          <h2>Specifications</h2>
+          <table class="spec-table">
+            {Object.entries(productInfo.specifications).map(([key, value]) => (
+              <tr key={key}>
+                <th>{key}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </table>
+        </div>
+      </div>
+      
+      <!-- SEO Content -->
+      <div class="seo-content">
+        {productInfo.category === 'handlebar' ? (
+          <>
+            <h2>About WAKE Bicycle Handlebars - Performance and Comfort for Every Ride</h2>
+            <p>WAKE bicycle handlebars are designed to provide riders with exceptional control, comfort, and performance across various cycling disciplines. Crafted from high-strength aluminum alloy, these handlebars offer the perfect balance of lightweight construction and durability, making them ideal for mountain biking, road cycling, and everything in between.</p>
+            
+            <h3>Premium Aluminum Alloy Construction</h3>
+            <p>All WAKE handlebars are constructed from high-quality aluminum alloy, ensuring excellent strength-to-weight ratio. This advanced material provides the durability needed to withstand rough trails and demanding riding conditions while keeping your bike's overall weight low for improved performance.</p>
+            
+            <h3>Ergonomic Design for Enhanced Comfort</h3>
+            <p>WAKE handlebars feature carefully engineered ergonomic designs, including optimal back sweep and up sweep angles, to reduce rider fatigue during long rides. Whether you prefer the aggressive stance of a drop handlebar or the control of a wide flat bar, WAKE has options to suit every riding style and preference.</p>
+            
+            <h3>Versatile Options for Every Discipline</h3>
+            <p>From wide mountain bike handlebars for enhanced control on rough trails to aerodynamic drop handlebars for road cycling, WAKE offers a comprehensive range of handlebar options. With various widths, clamp diameters, and rise options available, you can find the perfect handlebar to match your bike and riding style.</p>
+            
+            <h3>Easy Installation and Compatibility</h3>
+            <p>WAKE handlebars are designed for easy installation with standard tools and are compatible with most modern bike stems. The 31.8mm clamp diameter, which is the industry standard for high-performance bikes, ensures broad compatibility with a wide range of stems and bike setups.</p>
+            
+            <h3>Durable Finish for Long-Lasting Performance</h3>
+            <p>All WAKE handlebars feature a durable black anodized finish that provides excellent corrosion resistance and a sleek, professional appearance. This high-quality finish ensures your handlebars will maintain their look and performance for years to come, even in harsh riding conditions.</p>
+            
+            <h3>Manufacturer Excellence</h3>
+            <p>WAKE is a reputable manufacturer specializing in bicycle components, with export markets in Indonesia, Turkey, Colombia, and beyond. Their commitment to quality is evident in every product, including their premium handlebars. With ISO 9001 Quality Management System certification, WAKE ensures consistent performance and reliability across all their products.</p>
+            
+            <h3>Ideal Usage Scenarios</h3>
+            <p>WAKE handlebars are suitable for a wide range of cycling disciplines and riding styles:</p>
+            <ul>
+              <li>Mountain biking on rough trails and technical terrain</li>
+              <li>Road cycling and racing for speed and efficiency</li>
+              <li>Trail riding for versatile performance</li>
+              <li>Enduro and downhill mountain biking for aggressive riding</li>
+              <li>Commuting and fitness riding for everyday use</li>
+              <li>Bike upgrades for improved control and comfort</li>
+            </ul>
+          </>
+        ) : productInfo.title.includes('MTB Front Fork') ? (
+          <>
+            <h2>About MTB Front Fork - 26/27.5/29 inch Compatibility</h2>
+            <p>The MTB Front Fork with compatibility for 26", 27.5", and 29" wheels is a high-performance suspension solution designed for mountain biking enthusiasts. Crafted from high-strength aluminum alloy, this fork offers reliable durability and consistent performance across various terrains, making it ideal for cross-country, trail riding, and recreational mountain biking.</p>
+            
+            <h3>Reliable Coil Spring Suspension</h3>
+            <p>Featuring a robust coil spring suspension system, this front fork provides consistent damping and shock absorption for a smooth ride on rough trails. With 100mm of travel, it effectively absorbs impacts while maintaining excellent handling characteristics, ensuring maximum traction and comfort for riders of all skill levels.</p>
+            
+            <h3>Versatile Wheel Compatibility</h3>
+            <p>Designed to fit 26", 27.5", and 29" wheels, this fork offers exceptional versatility for different mountain bike setups. It's compatible with most modern mountain bike frames featuring a 28.6mm (1-1/8") steerer tube and supports disc brakes for reliable stopping power, making it suitable for a wide range of riding styles.</p>
+            
+            <h3>Durable Construction</h3>
+            <p>Weighing between 2100g-2300g, this fork provides a sturdy and reliable foundation for your mountain bike. The shoulder adjustment feature allows for easy suspension tuning to match your riding preferences. Backed by WAKE's 12-month warranty and 96.8% positive customer feedback, you can ride with confidence knowing you're using a high-quality product.</p>
+            
+            <h3>Manufacturer Excellence</h3>
+            <p>WAKE is a reputable manufacturer specializing in bicycle components, with export markets in Indonesia, Turkey, Colombia, USA, Germany, and Australia. Their commitment to quality is evident in every product, including this MTB front fork. With ISO 9001 Quality Management System certification, WAKE ensures consistent performance and reliability across all their products.</p>
+            
+            <h3>Ideal Usage Scenarios</h3>
+            <p>This MTB front fork is perfect for mountain bikers looking for a reliable suspension solution that fits multiple wheel sizes. It excels in various riding conditions:</p>
+            <ul>
+              <li>Cross-country mountain biking for efficient climbing and steady handling</li>
+              <li>Trail riding for versatile performance on mixed terrain</li>
+              <li>Recreational mountain biking for comfortable and enjoyable rides</li>
+              <li>Bike upgrades for improved suspension performance</li>
+              <li>Entry-level to mid-range mountain bike builds</li>
+            </ul>
+          </>
+        ) : (
+          <>
+            <h2>About WAKE Pneumatic Front Bicycle Fork</h2>
+            <p>The WAKE Pneumatic Front Bicycle Fork with 120mm travel is a premium mountain bike suspension solution engineered for optimal performance on challenging terrain. Crafted from high-strength magnesium alloy, this fork offers the perfect balance of lightweight design and exceptional durability, making it ideal for cross-country, trail riding, enduro, and all-mountain biking.</p>
+            
+            <h3>Superior Suspension Technology</h3>
+            <p>Featuring advanced pneumatic (air spring) technology, this front fork allows riders to easily adjust the suspension to match their weight and riding preferences. The hydraulic damping system provides smooth, controlled response to bumps and obstacles, ensuring maximum traction and comfort on rough trails. With 120mm of travel, it absorbs impact effectively while maintaining excellent handling characteristics.</p>
+            
+            <h3>Versatile Compatibility</h3>
+            <p>Designed to fit 24-28 inch wheels, this fork is compatible with most modern mountain bike frames featuring a 28.6mm (1-1/8") steerer tube. It supports disc brakes for reliable stopping power, making it suitable for a wide range of mountain bike setups and riding styles. The durable black anodized finish not only looks sleek but also provides excellent corrosion resistance for long-lasting performance.</p>
+            
+            <h3>Performance and Reliability</h3>
+            <p>Weighing between 1680g-1750g, this fork reduces overall bike weight without compromising strength. The shoulder adjustment and remote lockout features allow for quick suspension tuning on the fly, so you can easily switch between climbing efficiency and downhill control. Backed by WAKE's 12-month warranty and 97.2% positive customer feedback, you can ride with confidence knowing you're using a high-quality product.</p>
+            
+            <h3>Manufacturer Excellence</h3>
+            <p>WAKE is a reputable manufacturer specializing in bicycle components, with export markets in Indonesia, Turkey, Colombia, and beyond. Their commitment to quality is evident in every product, including this pneumatic front fork. With ISO 9001 Quality Management System certification, WAKE ensures consistent performance and reliability across all their products.</p>
+            
+            <h3>Ideal Usage Scenarios</h3>
+            <p>This WAKE pneumatic front fork is perfect for mountain bikers looking to upgrade their existing fork or build a custom trail bike. It excels in various riding conditions:</p>
+            <ul>
+              <li>Cross-country mountain biking for efficient climbing and responsive handling</li>
+              <li>Trail riding for versatile performance on mixed terrain</li>
+              <li>Enduro mountain biking for aggressive downhill descents</li>
+              <li>All-mountain riding for a balanced approach to challenging trails</li>
+              <li>Bike upgrades for improved suspension performance</li>
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for inquiry form -->
+  <div id="inquiryModal" class="modal" style="display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    overflow-y: auto;
+    padding: 1rem;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;">
+    <div class="modal-content" style="background: white;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      margin: 2rem auto;
+      animation: modalSlideIn 0.3s ease;">
+      <span class="close" style="position: absolute;
+      right: 16px;
+      top: 16px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f5f5f5;">&times;</span>
+      <!-- ContactForm component -->
+      <ContactForm />
+    </div>
+  </div>
+  
+  <style>
+    .product-detail-page {
+      padding: 2rem 0;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      box-sizing: border-box;
+    }
+    
+    .breadcrumbs {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .breadcrumbs a {
+      color: #2a5298;
+      text-decoration: none;
+    }
+    
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+    
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .product-images {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+    }
+    
+    .main-image {
+      text-align: center;
+    }
+    
+    .main-image img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    
+    .thumbnail-images {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: #667eea transparent;
+    }
+
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .thumbnail-images::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .thumbnail-images::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .thumbnail-images::-webkit-scrollbar-thumb {
+      background-color: #667eea;
+      border-radius: 20px;
+      border: 3px solid transparent;
+    }
+
+    /* Active thumbnail style */
+    .thumbnail.active {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .thumbnail {
+      flex: 0 0 auto;
+      width: 80px;
+      height: 80px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .thumbnail:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .product-info {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+    }
+    
+    .product-info h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+    
+    .product-price {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #e74c3c;
+      margin-bottom: 1rem;
+    }
+    
+    .product-manufacturer {
+      margin-bottom: 1rem;
+    }
+    
+    .manufacturer-name {
+      font-weight: 600;
+      color: #2c3e50;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    .manufacturer-rating {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .rating {
+      color: #f39c12;
+      font-weight: 600;
+    }
+    
+    .product-short-description {
+      margin-bottom: 2rem;
+      color: #555;
+      line-height: 1.6;
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .btn-secondary {
+      background: #f8f9fa;
+      color: #2c3e50;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-secondary:hover {
+      background: #e9ecef;
+    }
+    
+    .product-export-markets {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .product-details-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .features-section, .specifications-section {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+    }
+    
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+    
+    .features-list {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      color: #555;
+      line-height: 1.8;
+    }
+    
+    .features-list li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .spec-table th, .spec-table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .spec-table th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      color: #2c3e50;
+      width: 35%;
+    }
+    
+    .spec-table td {
+      color: #555;
+    }
+    
+    .seo-content {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      color: #555;
+      line-height: 1.6;
+    }
+    
+    .seo-content p {
+      margin-bottom: 1rem;
+    }
+    
+    .seo-content h3 {
+      color: #2c3e50;
+      margin: 1.5rem 0 1rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    
+    .seo-content ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    
+    .seo-content li {
+      margin-bottom: 0.5rem;
+      color: #555;
+    }
+    
+    @media (max-width: 992px) {
+      .product-detail-grid,
+      .product-details-section {
+        grid-template-columns: 1fr;
+      }
+      
+      .product-actions {
+        flex-direction: column;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .product-detail-page {
+        padding: 1rem 0;
+      }
+      
+      .container {
+        padding: 0 0.5rem;
+      }
+      
+      .breadcrumbs {
+        font-size: 0.8rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      
+      .product-images {
+        padding: 0.5rem;
+      }
+      
+      .thumbnail {
+        width: 60px;
+        height: 60px;
+      }
+      
+      .product-info {
+        padding: 1.25rem;
+      }
+      
+      .product-info h1 {
+        font-size: 1.4rem;
+        line-height: 1.3;
+      }
+      
+      .product-short-description {
+        margin-bottom: 1.5rem;
+      }
+      
+      .product-actions {
+        margin-bottom: 1rem;
+      }
+      
+      .btn {
+        padding: 0.875rem;
+        font-size: 0.9rem;
+      }
+      
+      .features-section, .specifications-section, .seo-content {
+        padding: 1.25rem;
+      }
+      
+      h2 {
+        font-size: 1.3rem;
+      }
+      
+      .spec-table {
+        font-size: 0.9rem;
+      }
+      
+      .spec-table th,
+      .spec-table td {
+        padding: 0.5rem;
+      }
+      
+      .spec-table th {
+        width: 40%;
+      }
+      
+      .seo-content h3 {
+        font-size: 1.1rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .product-info h1 {
+        font-size: 1.25rem;
+      }
+      
+      .thumbnail {
+        width: 50px;
+        height: 50px;
+      }
+      
+      .thumbnail-images {
+        gap: 0.5rem;
+      }
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive modal styles */
+    @media (max-width: 768px) {
+      #inquiryModal {
+        padding: 0.5rem !important;
+      }
+      
+      #inquiryModal .modal-content {
+        margin: 1rem auto !important;
+        border-radius: 12px !important;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      #inquiryModal {
+        padding: 0.25rem !important;
+      }
+      
+      #inquiryModal .modal-content {
+        margin: 0.5rem auto !important;
+      }
+    }
+  </style>
+
+  <script>
+    // Simple and direct JavaScript for modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('inquiryModal');
+      const btn = document.getElementById('requestQuoteBtn');
+      const closeBtn = document.querySelector('.close');
+
+      // Debugging
+      console.log('Modal element:', modal);
+      console.log('Button element:', btn);
+      console.log('Close button element:', closeBtn);
+
+      // Open modal on button click
+      btn.addEventListener('click', function() {
+        console.log('Button clicked');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      });
+
+      // Close modal on close button click
+      closeBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+
+      // Close modal on outside click
+      window.addEventListener('click', function(event) {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      });
+
+      // Product image gallery functionality
+      const mainImage = document.getElementById('mainProductImage');
+      const thumbnails = document.querySelectorAll('.thumbnail');
+      const altDescriptions = [
+        `${productInfo.title} - Front view`,
+        `${productInfo.title} - Side view`,
+        `${productInfo.title} - Detail view`,
+        `${productInfo.title} - Suspension mechanism`,
+        `${productInfo.title} - Fork leg detail`,
+        `${productInfo.title} - Upper tube view`
+      ];
+
+      // Add click event listeners to thumbnails
+      thumbnails.forEach(thumbnail => {
+        thumbnail.addEventListener('click', () => {
+          const index = parseInt(thumbnail.dataset.index);
+          
+          // Update main image
+          mainImage.src = productInfo.images[index];
+          mainImage.alt = altDescriptions[index] || `${productInfo.title} - Image ${index + 1}`;
+          
+          // Update active thumbnail
+          thumbnails.forEach(thumb => thumb.classList.remove('active'));
+          thumbnail.classList.add('active');
+        });
+      });
+    });
+  </script>
+</MainLayout>

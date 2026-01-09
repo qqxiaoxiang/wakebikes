@@ -1,0 +1,419 @@
+---
+---
+
+<header>
+  <div class="container">
+    <a href="/" class="logo">
+      <img 
+        src="https://res.cloudinary.com/dcfcz3rvj/image/upload/v1767775101/d6625c3e-d1af-43c3-bf8d-97a32214494e_wwzbs1.png" 
+        alt="Wake Bikes Logo" 
+        width="150" 
+        height="50" 
+      />
+    </a>
+    
+    <!-- 移动端汉堡菜单按钮 -->
+    <button class="mobile-menu-btn" aria-label="Toggle menu">
+      <span class="hamburger"></span>
+    </button>
+    
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li class="dropdown">
+          <a href="/products" class="dropdown-toggle">Products <span class="caret">▼</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="/products">See all categories</a></li>
+            <li><a href="/products/frame-fork">Bicycle frame&fork</a></li>
+            <li><a href="/products/handlebar">Bicycle handlebar</a></li>
+            <li><a href="/products/stem">Bicycle stem</a></li>
+            <li><a href="/products/seatpost">Bicycle seatpost</a></li>
+            <li><a href="/products/brake-lever">Bicycle brake&brake lever</a></li>
+            <li><a href="/products/freewheel-chain">Bicycle freewheel&chain</a></li>
+            <li><a href="/products/chainwheel-crank">Bicycle chainwheel&crank</a></li>
+            <li><a href="/products/transmission">Bicycle transmission</a></li>
+            <li><a href="/products/headsets-bb">Bicycle Headsets&B.B</a></li>
+            <li><a href="/products/seatpost-clamp">Bicycle seatpost clamp</a></li>
+          </ul>
+        </li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+  
+  <style>
+    /* Header 美化样式 */
+    header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 0.8rem 0;
+    }
+    
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    
+    /* Logo 样式 */
+    .logo img {
+      display: block;
+      max-height: 50px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+    
+    .logo:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* 导航菜单 */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-menu ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    
+    .nav-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #3498db;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-menu a:hover {
+      color: #3498db;
+      transform: translateY(-2px);
+    }
+    
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+    
+    /* 下拉菜单样式 */
+    .dropdown {
+      position: relative;
+    }
+    
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    
+    .caret {
+      font-size: 0.7rem;
+      transition: transform 0.3s ease;
+    }
+    
+    /* 下拉菜单显示/隐藏逻辑 */
+    .dropdown {
+      position: relative;
+    }
+    
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      min-width: 200px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      overflow: hidden;
+      margin-top: 0;
+    }
+    
+    /* 下拉菜单默认隐藏，仅在父元素悬停时显示 */
+    .dropdown-menu {
+      display: none !important;
+    }
+    
+    /* 仅在父元素悬停时显示下拉菜单 */
+    .dropdown:hover > .dropdown-menu {
+      display: block !important;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    /* 确保下拉菜单在鼠标离开时正确关闭 */
+    .dropdown-menu {
+      transition: all 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .dropdown-menu li {
+      display: block;
+      width: 100%;
+      margin: 0;
+    }
+    
+    .dropdown-menu a {
+      color: #333;
+      padding: 0.8rem 1rem;
+      display: block;
+      text-align: left;
+      font-size: 0.95rem;
+      border-bottom: 1px solid #f0f0f0;
+      white-space: nowrap;
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: #f8f9fa;
+      color: #2a5298;
+      transform: none;
+    }
+    
+    .dropdown-menu a::after {
+      display: none;
+    }
+    
+    .dropdown-menu li:last-child a {
+      border-bottom: none;
+    }
+    
+    /* 移动端汉堡菜单 */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+    }
+    
+    .hamburger {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: #fff;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .hamburger::before,
+    .hamburger::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-color: #fff;
+      transition: all 0.3s ease;
+    }
+    
+    .hamburger::before {
+      top: -8px;
+    }
+    
+    .hamburger::after {
+      top: 8px;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      /* 移动端菜单样式 */
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        transition: right 0.3s ease;
+        z-index: 1000;
+        padding: 6rem 1rem 2rem;
+        overflow-y: auto;
+      }
+      
+      .nav-menu.active {
+        right: 0;
+      }
+      
+      .nav-menu ul {
+        flex-direction: column;
+        gap: 0;
+        text-align: center;
+      }
+      
+      .nav-menu ul li {
+        width: 100%;
+      }
+      
+      .nav-menu a {
+        display: block;
+        padding: 1rem;
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      /* 移动端下拉菜单 */
+      .dropdown {
+        width: 100%;
+      }
+      
+      .dropdown-toggle {
+        justify-content: center;
+      }
+      
+      .dropdown-menu {
+        position: static;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: none;
+        margin: 0;
+        border-radius: 0;
+        display: none !important;
+      }
+      
+      /* 移动端下拉菜单显示/隐藏 */
+      .dropdown.active .dropdown-menu {
+        display: block !important;
+      }
+      
+      .dropdown.active .caret {
+        transform: rotate(180deg);
+      }
+      
+      .dropdown-menu a {
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.8rem 1.5rem;
+        text-align: left;
+      }
+      
+      .dropdown-menu a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #3498db;
+      }
+      
+      /* 移动端汉堡菜单动画 */
+      .mobile-menu-btn.active .hamburger {
+        background-color: transparent;
+      }
+      
+      .mobile-menu-btn.active .hamburger::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+      
+      .mobile-menu-btn.active .hamburger::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+    }
+    
+    /* 动画效果 */
+    header {
+      animation: slideDown 0.5s ease;
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  
+  <!-- 添加移动端菜单交互脚本 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const navMenu = document.querySelector('.nav-menu');
+      const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+      
+      // 移动端菜单切换
+      if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenuBtn.classList.toggle('active');
+          navMenu.classList.toggle('active');
+        });
+        
+        // 点击菜单外部关闭菜单
+        document.addEventListener('click', (e) => {
+          if (!mobileMenuBtn.contains(e.target) && !navMenu.contains(e.target)) {
+            mobileMenuBtn.classList.remove('active');
+            navMenu.classList.remove('active');
+            
+            // 关闭所有下拉菜单
+            document.querySelectorAll('.dropdown').forEach(dropdown => {
+              dropdown.classList.remove('active');
+            });
+          }
+        });
+      }
+      
+      // 移动端下拉菜单交互
+      dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          // 只在移动端处理
+          if (window.innerWidth <= 768) {
+            e.preventDefault();
+            const dropdown = toggle.closest('.dropdown');
+            
+            // 关闭其他下拉菜单
+            document.querySelectorAll('.dropdown').forEach(d => {
+              if (d !== dropdown) {
+                d.classList.remove('active');
+              }
+            });
+            
+            // 切换当前下拉菜单
+            dropdown.classList.toggle('active');
+          }
+        });
+      });
+      
+      // 处理窗口大小变化
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+          // 在桌面端关闭所有下拉菜单
+          document.querySelectorAll('.dropdown').forEach(dropdown => {
+            dropdown.classList.remove('active');
+          });
+        }
+      });
+    });
+  </script>
+</header>

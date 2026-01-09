@@ -1,0 +1,294 @@
+---
+// Simple contact form component
+---
+
+<style scoped>
+  .form-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+  }
+  
+  .form-content {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+  
+  .form-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+  }
+  
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  
+  .form-label {
+    display: block;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+  
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background: #f7fafc;
+  }
+  
+  .form-input:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background: white;
+  }
+  
+  .form-textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+  }
+  
+  .submit-btn {
+    width: 100%;
+    padding: 0.875rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-top: 0.5rem;
+  }
+  
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+  
+  .submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  .submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+  
+  .spinner {
+    animation: spin 1s linear infinite;
+    font-size: 1rem;
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  /* Toast styles */
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.25rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    max-width: 300px;
+  }
+  
+  .toast.success {
+    border-left: 4px solid #38a169;
+  }
+  
+  .toast.error {
+    border-left: 4px solid #e53e3e;
+  }
+  
+  .toast.show {
+    transform: translateX(0);
+  }
+  
+  .toast-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  
+  .toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .toast-title {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.95rem;
+  }
+  
+  .toast-message {
+    color: #718096;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+</style>
+
+<div class="form-container">
+  <div class="form-content">
+    <h2 class="form-title">Submit Inquiry</h2>
+    
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" id="name" name="name" required class="form-input" placeholder="Please enter your name">
+      </div>
+
+      <div class="form-group">
+        <label for="country" class="form-label">Country</label>
+        <input type="text" id="country" name="country" required class="form-input" placeholder="Please enter your country">
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" required class="form-input" placeholder="Please enter your email">
+      </div>
+
+      <div class="form-group">
+        <label for="phone" class="form-label">Phone/WhatsApp</label>
+        <input type="tel" id="phone" name="phone" required class="form-input" placeholder="Please enter your phone or WhatsApp">
+      </div>
+
+      <div class="form-group">
+        <label for="message" class="form-label">Message</label>
+        <textarea id="message" name="message" required class="form-textarea" placeholder="Please enter your message..."></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">
+        <span id="btnText">Send Inquiry</span>
+        <span id="spinner" class="spinner" style="display: none;">⏳</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast">
+  <div class="toast-icon">✅</div>
+  <div class="toast-content">
+    <div class="toast-title" id="toastTitle">Success!</div>
+    <div class="toast-message" id="toastMessage">Your inquiry has been successfully sent.</div>
+  </div>
+</div>
+
+<script>
+  // DOM elements
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btnText');
+  const spinner = document.getElementById('spinner');
+  const toast = document.getElementById('toast');
+  const toastTitle = document.getElementById('toastTitle');
+  const toastMessage = document.getElementById('toastMessage');
+
+  // Toast function
+  function showToast(type, title, message) {
+    toast.className = `toast ${type}`;
+    toastTitle.textContent = title;
+    toastMessage.textContent = message;
+    toast.querySelector('.toast-icon').textContent = type === 'success' ? '✅' : '❌';
+    toast.classList.add('show');
+    
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // Form submission handler
+  async function handleSubmit(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Show loading state
+    btnText.textContent = 'Sending...';
+    spinner.style.display = 'inline-block';
+    submitBtn.disabled = true;
+    
+    try {
+      // Get form data
+      const data = {
+        name: document.getElementById('name').value,
+        country: document.getElementById('country').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        message: document.getElementById('message').value,
+        pageUrl: window.location.href
+      };
+      
+      // Validate form data
+      if (!data.name || !data.email || !data.phone || !data.message) {
+        throw new Error('All fields are required');
+      }
+      
+      // Send to API with CORS mode
+      const response = await fetch('https://form1.ailujiaxiang.workers.dev/', {
+        method: 'POST',
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+      
+      if (response.ok) {
+        showToast('success', 'Success!', 'Your inquiry has been successfully sent. We will contact you soon.');
+        form.reset();
+      } else {
+        throw new Error(`Failed to send: ${response.status} ${response.statusText}`);
+      }
+    } catch (error) {
+      showToast('error', 'Error!', error.message || 'Failed to send, please try again later.');
+    } finally {
+      // Reset button
+      btnText.textContent = 'Send Inquiry';
+      spinner.style.display = 'none';
+      submitBtn.disabled = false;
+    }
+  }
+
+  // Bind event listener
+  form.addEventListener('submit', handleSubmit);
+</script>

@@ -1,0 +1,414 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+
+// Define blog posts data directly in the component
+const blogPosts = [
+	{
+		slug: 'bicycle-parts-and-gears',
+		title: 'Bicycle Parts and Gears - A Comprehensive Guide to Components',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive guide to bicycle parts and gears, exploring their functions, types, maintenance, and how to choose the right components for your bike.'
+	},
+	{
+		slug: 'japanese-bicycle-parts-manufacturer',
+		title: 'Japanese Bicycle Parts Manufacturer - Excellence in Engineering and Reliability',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive exploration of Japanese bicycle parts manufacturers, their commitment to excellence, engineering innovations, and global impact on the cycling industry.'
+	},
+	{
+		slug: 'french-bicycle-parts-manufacturer',
+		title: 'French Bicycle Parts Manufacturer - A Legacy of Precision and Innovation',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive exploration of French bicycle parts manufacturers, their rich legacy, precision engineering, and innovative contributions to the global cycling industry.'
+	},
+	{
+		slug: 'bicycle-spare-parts-manufacturers',
+		title: 'Bicycle Spare Parts Manufacturers - Ensuring Quality and Availability',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive guide to bicycle spare parts manufacturers, focusing on their role in ensuring quality, availability, and reliability for cyclists worldwide.'
+	},
+	{
+		slug: 'bicycle-parts-manufacturers-in-ludhiana',
+		title: 'Bicycle Parts Manufacturers in Ludhiana - The Hub of Indian Bicycle Production',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/Hcd0f01eb16834c228c1e11fbcc55431dn.jpg',
+		description: 'A detailed exploration of Ludhiana, India\'s bicycle manufacturing hub, including its history, key players, production capabilities, and contribution to the global bicycle industry.'
+	},
+	{
+		slug: 'bicycle-parts-manufacturers-in-india',
+		title: 'Bicycle Parts Manufacturers in India - Exploring the Growing Industry',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/Hcd0f01eb16834c228c1e11fbcc55431dn.jpg',
+		description: 'A comprehensive exploration of the growing bicycle parts manufacturing industry in India, including key players, production capabilities, market trends, and future outlook.'
+	},
+	{
+		slug: 'armstrong-corporation-manufactures-bicycle-parts',
+		title: 'Armstrong Corporation Manufactures Bicycle Parts - A Comprehensive Overview',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/H02f36207a0e348b49231191e607d1211f.jpg',
+		description: 'A detailed overview of Armstrong Corporation, a leading manufacturer of bicycle parts, including their history, product range, manufacturing capabilities, and market position.'
+	},
+	{
+		slug: 'a-manufacturer-of-bicycle-parts-requires',
+		title: 'A Manufacturer of Bicycle Parts Requires - Understanding the Essential Requirements for Success',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive guide to the essential requirements for a successful bicycle parts manufacturer, including quality control, technology, supply chain management, and market understanding.'
+	},
+	{
+		slug: 'how-many-bicycles-can-be-manufactured-using-these-parts',
+		title: 'How Many Bicycles Can Be Manufactured Using These Parts? A Comprehensive Analysis',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/H02f36207a0e348b49231191e607d1211f.jpg',
+		description: 'A detailed analysis of how many bicycles can be manufactured from a set of parts, including factors like component compatibility, manufacturing efficiency, and supply chain considerations.'
+	},
+	{
+		slug: 'top-10-bicycle-parts-manufacturer-in-the-world',
+		title: 'Top 10 Bicycle Parts Manufacturers in the World - Including WakeBike',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive list of the top 10 bicycle parts manufacturers globally, highlighting their strengths, products, and why WakeBike stands out as an excellent choice for custom bike components.'
+	},
+	{
+		slug: 'can-you-put-a-weed-wacker-motor-on-a-bike',
+		title: 'Can You Put a Weed Wacker Motor on a Bike? A Complete Guide',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/Hcd0f01eb16834c228c1e11fbcc55431dn.jpg',
+		description: 'A comprehensive guide to attaching a weed wacker motor to a bicycle, including feasibility, safety considerations, required parts, and step-by-step instructions.'
+	},
+	{
+		slug: 'a-10-mile-mountain-bike-ride-takes-how-long',
+		title: 'How Long Does a 10 Mile Mountain Bike Ride Take? Factors, Tips & Average Times',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/H1b4acbe2050f4677946360bdde5c9c6dP.jpg?hasNWGrade=1',
+		description: 'Discover how long a 10-mile mountain bike ride typically takes, including factors affecting duration, average times by skill level, and tips to improve your performance.'
+	},
+	{
+		slug: 'can-students-wear-bike-shorts-to-school-in-wake-county',
+		title: 'Can Students Wear Bike Shorts to School in Wake County? Dress Code Guidelines',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali2/kf/H02f36207a0e348b49231191e607d1211f.jpg',
+		description: 'A comprehensive guide to Wake County Public School System dress code policies regarding bike shorts, including guidelines, exceptions, and tips for students.'
+	},
+	{
+		slug: 'are-wake-bike-parts-good',
+		title: 'Are Wake Bike Parts Good? A Detailed Analysis of Quality and Performance',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'Discover the quality, performance, and reliability of WakeBike parts. A comprehensive analysis of why WakeBikes is a trusted name in custom bike components manufacturing.'
+	},
+	{
+		slug: 'taiwan-bicycle-parts-manufacturers',
+		title: 'Taiwan Bicycle Parts Manufacturers - Global Leaders in Production',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'An in-depth exploration of Taiwan\'s bicycle parts manufacturing industry, including its history, key players, technological innovations, and global impact.'
+	},
+	{
+		slug: 'bangladesh-bicycle-parts-manufacturers-association',
+		title: 'Bangladesh Bicycle & Parts Manufacturers and Exporters Association - Promoting the Industry',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive overview of the Bangladesh Bicycle & Parts Manufacturers and Exporters Association, its role in promoting the industry, and the growth of bicycle manufacturing in Bangladesh.'
+	},
+	{
+		slug: 'bicycle-parts-china-manufacturers',
+		title: 'Bicycle Parts China Manufacturers - The World\'s Production Powerhouse',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'An in-depth exploration of China\'s bicycle parts manufacturing industry, including its dominance, key players, technological advancements, and global impact.'
+	},
+	{
+		slug: 'bicycle-parts-manufacturers-in-china',
+		title: 'Bicycle Parts Manufacturers in China - Quality and Innovation',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A detailed look at the quality and innovation driving China\'s bicycle parts manufacturers, including advanced manufacturing techniques, quality control systems, and future trends.'
+	},
+	{
+		slug: 'bicycle-parts-manufacturers-in-usa',
+		title: 'Bicycle Parts Manufacturers in USA - Supporting Domestic Production',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'An exploration of the US bicycle parts manufacturing industry, including its history, key players, challenges, and the importance of supporting domestic production.'
+	},
+	{
+		slug: 'bicycle-parts-manufacturers-in-vietnam',
+		title: 'Bicycle Parts Manufacturers in Vietnam - Emerging Production Hub',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A detailed look at Vietnam\'s emerging bicycle parts manufacturing industry, including its growth, key players, advantages, and future prospects.'
+	},
+	{
+		slug: 'bicycle-parts-manufacturers-uk',
+		title: 'Bicycle Parts Manufacturers UK - Quality and Heritage',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'An exploration of the UK bicycle parts manufacturing industry, including its rich heritage, key manufacturers, quality standards, and future prospects.'
+	},
+	{
+		slug: 'oem-bicycle-parts-manufacturer',
+		title: 'OEM Bicycle Parts Manufacturer - Custom Solutions for Your Brand',
+		date: '2026-01-07',
+		author: 'Bob',
+		image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_auto,q_auto/ali/@sc02/kf/Hef7eccbf8e77416c83a911e4e34290e7i.jpg?hasNWGrade=1',
+		description: 'A comprehensive guide to OEM bicycle parts manufacturing, including the benefits of working with an OEM manufacturer, how to choose the right partner, and the process of developing custom components.'
+	}
+];
+
+// Set the number of posts per page
+const POSTS_PER_PAGE = 9;
+
+// Export getStaticPaths function to generate dynamic routes for each page
+export function getStaticPaths() {
+	// Define constants inside the function to ensure access during build
+	const POSTS_PER_PAGE = 9;
+	
+	// Define blog posts count directly since we only need the total number for pagination
+	const totalPosts = 22;
+	
+	// Calculate the total number of pages for pagination
+	const totalPages = Math.ceil(totalPosts / POSTS_PER_PAGE);
+	const paths = [];
+	
+	// Generate a path for each page
+	for (let page = 1; page <= totalPages; page++) {
+		paths.push({
+			params: { slug: page.toString() }
+		});
+	}
+	
+	return paths;
+}
+
+// Calculate the total number of pages for pagination
+const totalPages = Math.ceil(blogPosts.length / POSTS_PER_PAGE);
+
+// Get the current page number from the URL parameters
+const currentPage = Number(Astro.params.slug) || 1;
+
+// Calculate the start and end indices for the current page
+const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
+const endIndex = startIndex + POSTS_PER_PAGE;
+
+// Get the posts for the current page
+const currentPosts = blogPosts.slice(startIndex, endIndex);
+
+// Generate pagination links
+const pagination = {
+	currentPage,
+	totalPages,
+	prevPage: currentPage > 1 ? currentPage - 1 : null,
+	nextPage: currentPage < totalPages ? currentPage + 1 : null,
+};
+---
+
+<MainLayout title="Blog" description="WakeBikes Blog - Latest news and updates about custom bike components and manufacturing">
+	<section class="blog-hero">
+		<h1>Our Blog</h1>
+		<p>Latest news, updates, and insights about custom bike components and manufacturing</p>
+	</section>
+
+	<section class="blog-posts">
+		<div class="container">
+			<div class="blog-grid">
+				{currentPosts.map(post => (
+					<article class="blog-post-card" key={post.slug}>
+						<div class="blog-post-image">
+							<img src={post.image} alt={post.title}>
+						</div>
+						<div class="blog-post-content">
+							<div class="blog-post-meta">
+								<span class="blog-post-date">{post.date}</span>
+								<span class="blog-post-author">By {post.author}</span>
+							</div>
+							<h2><a href={`/blog/${post.slug}`}>{post.title}</a></h2>
+							<p class="blog-post-excerpt">{post.description}</p>
+							<a href={`/blog/${post.slug}`} class="blog-read-more">Read More</a>
+						</div>
+					</article>
+				))}
+			</div>
+
+			<!-- Pagination -->
+			{totalPages > 1 && (
+				<div class="pagination">
+					<div class="pagination-inner">
+						<!-- Previous Page -->
+						{pagination.prevPage && (
+							<a href={pagination.prevPage === 1 ? '/blog/' : `/blog/page/${pagination.prevPage}/`} class="pagination-link prev">
+								← Previous
+							</a>
+						)}
+
+						<!-- Page Numbers -->
+						<div class="pagination-numbers">
+							{Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+								<a
+									href={page === 1 ? '/blog/' : `/blog/page/${page}/`}
+									class={`pagination-number ${page === currentPage ? 'active' : ''}`}
+								>
+									{page}
+								</a>
+							))}
+						</div>
+
+						<!-- Next Page -->
+						{pagination.nextPage && (
+							<a href={`/blog/page/${pagination.nextPage}/`} class="pagination-link next">
+								Next →
+							</a>
+						)}
+					</div>
+				</div>
+			)}
+		</div>
+	</section>
+</MainLayout>
+
+<style>
+	/* Pagination Styles */
+	.pagination {
+		margin-top: 4rem;
+		padding: 2rem 0;
+	}
+
+	.pagination-inner {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	.pagination-link {
+		display: inline-block;
+		padding: 0.8rem 1.5rem;
+		background-color: var(--white);
+		color: var(--dark-color);
+		text-decoration: none;
+		border-radius: 8px;
+		border: 1px solid var(--border-color);
+		transition: var(--transition);
+		font-weight: 500;
+	}
+
+	.pagination-link:hover {
+		background-color: var(--primary-color);
+		color: var(--white);
+		border-color: var(--primary-color);
+		transform: translateY(-2px);
+	}
+
+	.pagination-link.prev, .pagination-link.next {
+		min-width: 120px;
+		text-align: center;
+	}
+
+	.pagination-numbers {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+	}
+
+	.pagination-number {
+		display: inline-flex;
+		justify-content: center;
+		align-items: center;
+		width: 40px;
+		height: 40px;
+		background-color: var(--white);
+		color: var(--dark-color);
+		text-decoration: none;
+		border-radius: 8px;
+		border: 1px solid var(--border-color);
+		transition: var(--transition);
+		font-weight: 500;
+	}
+
+	.pagination-number:hover {
+		background-color: var(--primary-color);
+		color: var(--white);
+		border-color: var(--primary-color);
+	}
+
+	.pagination-number.active {
+		background-color: var(--primary-color);
+		color: var(--white);
+		border-color: var(--primary-color);
+	}
+
+	/* Responsive Pagination */
+	@media (max-width: 768px) {
+		.pagination {
+			margin-top: 3rem;
+			padding: 1.5rem 0;
+		}
+
+		.pagination-inner {
+			gap: 0.5rem;
+		}
+
+		.pagination-link {
+			padding: 0.6rem 1.2rem;
+			font-size: 0.9rem;
+		}
+
+		.pagination-link.prev, .pagination-link.next {
+			min-width: 100px;
+		}
+
+		.pagination-number {
+			width: 36px;
+			height: 36px;
+			font-size: 0.9rem;
+		}
+	}
+
+	@media (max-width: 576px) {
+		.pagination {
+			margin-top: 2rem;
+			padding: 1rem 0;
+		}
+
+		.pagination-inner {
+			flex-direction: column;
+			gap: 1rem;
+		}
+
+		.pagination-link.prev, .pagination-link.next {
+			width: 100%;
+			max-width: 200px;
+		}
+
+		.pagination-numbers {
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+	}
+</style>

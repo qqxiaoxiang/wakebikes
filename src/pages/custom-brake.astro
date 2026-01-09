@@ -1,0 +1,549 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+// Generate dynamic meta tags for SEO
+const title = 'Custom Brake OEM/ODM Services - Wake Bikes Factory';
+const description = 'Premium custom brake and brake lever OEM/ODM services from Wake Bikes factory. Customize your bicycle brakes with our professional manufacturing capabilities.';
+const seoKeywords = 'custom brake, OEM brake, ODM brake, bicycle brake factory, custom bike components, Wake Bikes OEM, brake manufacturing, custom bicycle brakes, disc brake OEM';
+---
+
+<MainLayout title={title} description={description}>
+  <section class="custom-brake-page">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; 
+        <span>Custom Brake OEM/ODM Services</span>
+      </div>
+      
+      <h1>Custom Brake OEM/ODM Services</h1>
+      
+      <div class="hero-section">
+        <div class="hero-content">
+          <p class="lead">As a professional bicycle components manufacturer, Wake Bikes offers comprehensive OEM/ODM services for custom brakes and brake levers. We specialize in producing high-quality brake systems tailored to your specific requirements.</p>
+          <button class="btn primary" onclick="document.getElementById('contact-form').showModal()">Request Custom Quote</button>
+        </div>
+        <div class="hero-images">
+          <div class="image-grid">
+            <div class="image-item">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close" 
+                alt="Bicycle Disc Brake 140/160/180/203mm" 
+              />
+            </div>
+            <div class="image-item">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close" 
+                alt="Mountain Bike Stainless Steel Disc Brake" 
+              />
+            </div>
+            <div class="image-item">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close" 
+                alt="Bicycle Disc Brake Front and Rear" 
+              />
+            </div>
+            <div class="image-item">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close" 
+                alt="WAKE MTB Hydraulic Disc Brakes" 
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="services-section">
+        <h2>Our OEM/ODM Capabilities</h2>
+        <div class="capabilities-grid">
+          <div class="capability-item">
+            <h3>Custom Design</h3>
+            <p>We can create brake systems based on your unique designs or modify our existing designs to meet your requirements.</p>
+          </div>
+          <div class="capability-item">
+            <h3>Material Options</h3>
+            <p>Choose from aluminum alloy, stainless steel, and other high-quality materials for your custom brake components.</p>
+          </div>
+          <div class="capability-item">
+            <h3>Rotor Size Customization</h3>
+            <p>We offer a wide range of rotor sizes (140mm, 160mm, 180mm, 203mm) to suit different bike types and riding styles.</p>
+          </div>
+          <div class="capability-item">
+            <h3>Brake Type Options</h3>
+            <p>We manufacture both mechanical and hydraulic disc brake systems to meet your specific needs.</p>
+          </div>
+          <div class="capability-item">
+            <h3>Finish Options</h3>
+            <p>Various finishes available including anodizing, painting, and custom colors to match your brand identity.</p>
+          </div>
+          <div class="capability-item">
+            <h3>Logo Printing</h3>
+            <p>Custom logo printing options available to promote your brand on every product.</p>
+          </div>
+          <div class="capability-item">
+            <h3>Bulk Production</h3>
+            <p>We have the capacity to handle large-scale production orders with consistent quality control.</p>
+          </div>
+          <div class="capability-item">
+            <h3>Technical Support</h3>
+            <p>Our engineering team provides comprehensive technical support throughout the development and production process.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="process-section">
+        <h2>Our Manufacturing Process</h2>
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Design & Engineering</h3>
+              <p>Our team works with you to finalize designs and engineering specifications for your custom brake systems.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Prototype Development</h3>
+              <p>We create prototypes for your approval before moving to mass production.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Production & Quality Control</h3>
+              <p>Our factory produces your custom brakes with strict quality control measures at every stage.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Packaging & Shipping</h3>
+              <p>We package your products according to your requirements and arrange shipping to your destination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="products-section">
+        <h2>Our Brake Product Range</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/Hf05860b92d3948a59ddbd250ba0d08c9g.png?avif=close&webp=close" 
+                alt="Bicycle Disc Brake 140/160/180/203mm" 
+              />
+            </div>
+            <div class="product-info">
+              <h3>Bicycle Disc Brake 140/160/180/203mm</h3>
+              <p>Premium rotor disc brake system with multiple rotor sizes available for various bike types.</p>
+              <div class="product-specs">
+                <span>Material: Stainless Steel + Aluminum Alloy</span>
+                <span>Rotor Sizes: 140mm, 160mm, 180mm, 203mm</span>
+                <span>Brake Type: Mechanical Disc Brake</span>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/H0aae5eecf8f241a1a90ff311c7f95e71u.png?avif=close&webp=close" 
+                alt="Mountain Bike Stainless Steel Disc Brake" 
+              />
+            </div>
+            <div class="product-info">
+              <h3>Mountain Bike Stainless Steel Disc Brake</h3>
+              <p>High-quality stainless steel disc brake providing exceptional stopping power for aggressive riding.</p>
+              <div class="product-specs">
+                <span>Material: High-Quality Stainless Steel</span>
+                <span>Rotor Size: 160mm</span>
+                <span>Brake Type: Hydraulic Disc Brake</span>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/He9cc129eea00422a8fc2df59582237a1E.png?avif=close&webp=close" 
+                alt="Bicycle Disc Brake Front and Rear" 
+              />
+            </div>
+            <div class="product-info">
+              <h3>Bicycle Disc Brake Front and Rear</h3>
+              <p>Complete brake system including front and rear brakes for excellent stopping power.</p>
+              <div class="product-specs">
+                <span>Material: Aluminum Alloy + Stainless Steel</span>
+                <span>Rotor Size: 160mm</span>
+                <span>Brake Type: Mechanical Disc Brake</span>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image">
+              <img 
+                src="https://s.alicdn.com/@sc04/kf/H9faee9c997a040d6837f8f82780157da1.png?avif=close&webp=close" 
+                alt="WAKE MTB Hydraulic Disc Brakes" 
+              />
+            </div>
+            <div class="product-info">
+              <h3>WAKE MTB Hydraulic Disc Brakes</h3>
+              <p>Premium hydraulic disc brakes with aluminum alloy construction for aggressive riding.</p>
+              <div class="product-specs">
+                <span>Material: Premium Aluminum Alloy</span>
+                <span>Rotor Sizes: 180mm (front), 160mm (rear)</span>
+                <span>Brake Type: Hydraulic Disc Brake</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="factory-section">
+        <h2>Why Choose Wake Bikes Factory?</h2>
+        <div class="factory-grid">
+          <div class="factory-item">
+            <div class="icon">🏭</div>
+            <h3>Advanced Manufacturing</h3>
+            <p>Our factory is equipped with state-of-the-art machinery and production lines for precision brake manufacturing.</p>
+          </div>
+          <div class="factory-item">
+            <div class="icon">🔍</div>
+            <h3>Strict Quality Control</h3>
+            <p>We implement rigorous quality control processes to ensure every brake system meets your performance standards.</p>
+          </div>
+          <div class="factory-item">
+            <div class="icon">⏱️</div>
+            <h3>On-Time Delivery</h3>
+            <p>We prioritize timely delivery to meet your production schedules.</p>
+          </div>
+          <div class="factory-item">
+            <div class="icon">💡</div>
+            <h3>Technical Expertise</h3>
+            <p>Our engineering team has extensive experience in bicycle brake design and manufacturing.</p>
+          </div>
+          <div class="factory-item">
+            <div class="icon">🌍</div>
+            <h3>Global Export</h3>
+            <p>We export to over 50 countries worldwide, with experience in international trade.</p>
+          </div>
+          <div class="factory-item">
+            <div class="icon">🤝</div>
+            <h3>Customer-Centric Service</h3>
+            <p>We work closely with you to understand your needs and provide tailored brake solutions.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-section">
+        <h2>Get Started with Your Custom Brake Project</h2>
+        <p>Ready to begin your custom brake project? Contact us today to discuss your requirements and get a personalized quote.</p>
+        <button class="btn primary" onclick="document.getElementById('contact-form').showModal()">Request Custom Quote</button>
+      </div>
+    </div>
+  </section>
+  
+  <dialog id="contact-form" class="contact-modal">
+    <ContactForm />
+  </dialog>
+  
+  <style>
+    .custom-brake-page {
+      padding: 2rem 0;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    .breadcrumbs {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .breadcrumbs a {
+      color: #2a5298;
+      text-decoration: none;
+    }
+    
+    .breadcrumbs a:hover {
+      text-decoration: underline;
+    }
+    
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      text-align: center;
+    }
+    
+    .lead {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 3rem 0;
+      border-radius: 8px;
+      margin-bottom: 3rem;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-content p {
+      color: white;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-images {
+      margin-top: 2rem;
+    }
+    
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      justify-items: center;
+    }
+    
+    .image-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      max-width: 250px;
+    }
+    
+    .image-item img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    
+    .services-section,
+    .process-section,
+    .products-section,
+    .factory-section,
+    .contact-section {
+      margin-bottom: 3rem;
+    }
+    
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      text-align: center;
+    }
+    
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .capability-item {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    
+    .capability-item h3 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .step-number {
+      background: #667eea;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .step-content h3 {
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      text-align: left;
+      font-size: 1.3rem;
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .product-image {
+      background: #f8f9fa;
+      padding: 1rem;
+      text-align: center;
+    }
+    
+    .product-image img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    
+    .product-info {
+      padding: 1.5rem;
+    }
+    
+    .product-info h3 {
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+    
+    .product-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .factory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .factory-item {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .factory-item .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .factory-item h3 {
+      color: #2c3e50;
+      margin-bottom: 1rem;
+    }
+    
+    .contact-section {
+      background: #f8f9fa;
+      padding: 3rem 0;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .contact-section p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: #555;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .contact-modal {
+      border: none;
+      border-radius: 8px;
+      padding: 0;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .contact-modal::backdrop {
+      background: rgba(0, 0, 0, 0.5);
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .hero-section {
+        padding: 2rem 0;
+      }
+      
+      .capabilities-grid,
+      .products-grid,
+      .factory-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .process-step {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .step-number {
+        align-self: center;
+      }
+    }
+  </style>
+</MainLayout>
